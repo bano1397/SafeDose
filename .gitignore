@@ -11,3 +11,10 @@ token
 artifacts/recordings/*.jsonl
 .DS_Store
 .run/
+
+# video production: large media stays local (the video goes on YouTube)
+demo/recording/raw/
+demo/recording/selected/
+demo/recording/exports/
+demo/recording/audio/*.wav
+demo/recording/audio/*.m4a

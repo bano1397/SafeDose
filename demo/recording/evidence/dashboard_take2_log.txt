@@ -1,0 +1,14 @@
+PASS [S3] 0:32.2 Overview shows Awaiting operator ACK :: AWAITING_ACK pump=0 rule=SR-11 VALIDATION_PASSED
+PASS [S3] 0:39.3 validation 50/50 :: AWAITING_ACK pump=0 rule=SR-11 VALIDATION_PASSED
+PASS [S4] 0:46.8 Start dose rejected before ACK :: AWAITING_ACK pump=0 rule=SR-0 NOT_READY
+PASS [S4] 0:52.7 ACK then dose ACCEPTED, pump 50 mL/h :: READY pump=50000 rule=SR-0 DOSE_STARTED
+PASS [S5] 1:03.4 QNX event READY->SAFE_HOLD rule SR-8 (SENSOR_DOWN) :: RECOVERY_VALIDATION pump=0 rule=SR-11 OK
+PASS [S5] 1:06.9 restart recovers only to AWAITING_ACK (never READY) :: AWAITING_ACK pump=0 rule=SR-11 VALIDATION_PASSED
+PASS [S5] 1:23.4 Overview after restart: still Awaiting operator ACK, sensor restarted by supervisor :: AWAITING_ACK pump=0 rule=SR-11 VALIDATION_PASSED
+PASS [S6] 1:34.7 disagreement -> SAFE_HOLD SR-16 :: SAFE_HOLD pump=0 rule=SR-16 SENSOR_DISAGREE
+PASS [S7] 1:51.5 clear fault -> AWAITING_ACK :: AWAITING_ACK pump=0 rule=SR-11 VALIDATION_PASSED
+PASS [S7] 1:56.3 hung driver -> SAFE_HOLD, pump 0 :: SAFE_HOLD pump=0 rule=SR-8 SENSOR_IO
+PASS [S7] 2:02.9 hang recovery: SAFE_HOLD -> RECOVERY_PENDING -> VALIDATION -> AWAITING_ACK, not READY :: AWAITING_ACK pump=0 rule=SR-11 VALIDATION_PASSED
+PASS [S7] 2:06.2 Supervisor hang detections now 1 (before 0) :: AWAITING_ACK pump=0 rule=SR-11 VALIDATION_PASSED
+PASS [S8] 2:16.5 Audit Log filtered to SR-16: 9 rows :: AWAITING_ACK pump=0 rule=SR-11 VALIDATION_PASSED
+recorded 989 frames, 124.3 s (script 0:30 to 2:35.0)

@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/img/safedose_logo.png" alt="SafeDose logo" width="420"></p>
+
 # SafeDose: restart is not recovery
 
 A fault-resilient infusion safety controller built on **QNX 8.0**, by Shehar Bano.
@@ -25,7 +27,7 @@ When sensor software in a safety system crashes, restarting it is easy. Trusting
 | `dashboard/` | React dashboard: overview, live monitoring, controls, fault lab, recovery timeline, replay, audit log |
 
 ## Tested on QNX (QEMU x86_64)
-Two clean runs from a fresh build gave identical results (`FINAL_TEST_RESULTS.md`, raw output in `artifacts/test_reports/clean_run_1` and `clean_run_2`):
+Four clean runs from a fresh build gave identical results (`FINAL_TEST_RESULTS.md`, raw output in `artifacts/test_reports/clean_run_1` to `clean_run_4`):
 
 | Suite | Where | Result |
 |---|---|---|

@@ -1,0 +1,11 @@
+[1/4] starting QNX stack in the guest
+118382617 ./safedose_sup                                                                   
+118394907 data/safedose/flowsensor                                                         
+118394908 data/safedose/safedose_ctl                                                       
+118399002 ./safedose_gw                                                                    
+[2/4] starting SSH tunnel 127.0.0.1:17100 -> guest:7100
+[3/4] starting bridge on 127.0.0.1:8787
+[4/4] starting dashboard on 127.0.0.1:5173
+
+SafeDose dashboard: http://127.0.0.1:5173
+Bridge log: /Users/sheharbano/Desktop/Shehar/QNX_Hackathon/SafeDose/.run/bridge.log   (Ctrl-C to stop)

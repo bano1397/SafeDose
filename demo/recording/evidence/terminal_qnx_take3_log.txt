@@ -1,0 +1,14 @@
+root@qnxdemo — QNX 8.0 guest (QEMU x86_64), via ssh
+recorded 2026-12-07T12:05:20.190Z
+$ uname -a
+[exit 0] QNX qnxdemo 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+
+$ pidin -f an | grep -E "safedose|flowsensor"
+[exit 0] 120520729 ./safedose_sup                                                                   
+120533019 data/safedose/flowsensor                                                         
+120533020 data/safedose/safedose_ctl                                                       
+120537114 ./safedose_gw
+
+$ cat /dev/flow0
+[exit 0] seq=393 t_ms=48578228 flow_a=0.000 flow_b=0.000 flags=0x0 fault=none target=0.000
+frames 123, 15.0 s

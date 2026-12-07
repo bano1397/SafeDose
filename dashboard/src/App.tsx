@@ -28,7 +28,7 @@ export function App() {
   return (
     <div className="app">
       <aside className="side">
-        <div className="brand">SafeDose<span>fault-resilient infusion safety controller</span></div>
+        <div className="brand"><img src="/logo-wordmark.png" alt="SafeDose" /><span>fault-resilient infusion safety controller</span></div>
         <nav>
           {TABS.map((t) => <button key={t} className={t === tab ? 'nav on' : 'nav'} onClick={() => setTab(t)}>{t}</button>)}
         </nav>
