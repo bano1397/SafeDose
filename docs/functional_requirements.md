@@ -53,7 +53,7 @@ Priority labels: **M** = Must have, **S** = Should have, **O** = Optional.
 | ID | Requirement | Priority |
 |---|---|---|
 | FR-E1 | `scripts/build.sh` builds all QNX binaries through the `qnx-build` container | M |
-| FR-E2 | `scripts/deploy_to_qnx.sh` copies binaries over SSH | M |
+| FR-E2 | `scripts/qscp.sh` copies binaries over SSH (`scripts/run_tests.sh` and the deploy step in `demo/DEMO_SETUP.md` use it) | M |
 | FR-E3 | `scripts/run_tests.sh` runs host unit tests, QNX unit tests and QNX integration and fault-injection tests, and writes reports | M |
 | FR-E4 | `scripts/run_demo.sh` boots or checks the VM, deploys, starts the supervisor, and starts the bridge | M |
 

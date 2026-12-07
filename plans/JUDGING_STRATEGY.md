@@ -1,5 +1,7 @@
 # Judging strategy
 
+> Planning document written before implementation. Some names and paths changed during the build; the docs in `docs/` describe the final code.
+
 The four criteria have equal weight. Ties are broken on Technological Implementation first.
 
 | Criterion | How SafeDose scores | Proof we hand the judges |

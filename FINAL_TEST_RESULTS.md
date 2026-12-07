@@ -21,6 +21,24 @@ QNX target: `QNX qnxdemo 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64`
 Raw output: `artifacts/test_reports/clean_run_1/` and `clean_run_2/` (`run.log`, each suite's report, `demo_check.txt`, `shutdown.txt`).
 No timing figures are recorded or claimed (QNX licence).
 
+## Pre-submission runs 3 and 4 (final committed code, 2026-12-07 afternoon)
+Same script (`scripts/run_tests.sh clean_run_N`), then the live demo check, then shutdown. Raw output: `artifacts/test_reports/clean_run_3/` and `clean_run_4/`.
+
+| Suite | Environment | Run 3 | Run 4 |
+|---|---|---|---|
+| Host unit | REAL MAC HOST | 51/51 | 51/51 |
+| QNX unit (qcc) | REAL QNX RUNTIME (QEMU) | 51/51 | 51/51 |
+| Fault injection FI-01..FI-22 | REAL QNX RUNTIME | 24/24 | 24/24 |
+| Gateway/security | INTEGRATION (Mac client to QNX gateway) | 17/17 | 17/17 |
+| Bridge | AUTOMATED (Mac, fake gateways) | 21/21 | 21/21 |
+| Demo check D-01..D-12 | INTEGRATION (bridge, gateway, QNX) | 12/12 | 12/12 |
+| Clean shutdown | MANUAL VERIFICATION | 0 listeners, 0 QNX processes | 0 listeners, 0 QNX processes |
+
+Skipped: 0. Failed: 0. Not run: none of the suites above.
+Also in this pass:
+- every dashboard control was clicked on the live stack (`clean_run_3/browser_tests.md`);
+- the video script was run twice at its own pace (`clean_run_4/paced_demo_runs.md`).
+
 ## What each kind of test proves
 - **Mac tests** (host unit, bridge): logic only. They prove nothing about QNX.
 - **QNX compilation**: every program builds with qcc for QNX 8.0 x86_64 without warnings.

@@ -51,6 +51,6 @@ scripts/stop_demo.sh --qnx
 1. Restart the guest (step 1) and repeat step 3. This normally takes under 2 minutes.
 2. If the guest cannot be started on the day, do **not** fake a live run. Instead:
    - show the recorded session in **Incident Replay**, which only reads recorded data from real QNX runs and is labelled "Replay shows recorded data only";
-   - show the raw test logs in `artifacts/test_reports/clean_run_2/`;
+   - show the raw test logs in `artifacts/test_reports/clean_run_4/`;
    - say on screen and in the narration: "This part is a replay of an earlier live QNX run."
 3. Never present a replay or a log as a live run.

@@ -37,12 +37,11 @@ The audit prompt was written for a robot project. Mapped items:
 | E-stop latch | mapped to the restart latch and its persistence (FI-10, FI-10b, FI-19) |
 | Port 7600 gateway spoofing | mapped to gateway 7100 and the bridge's server proof (SEC-09, SEC-10, bridge impostor tests) |
 | 64/64 tests, T1–T15 | not applicable; the real totals are above |
-| `~/Desktop/Sohaibs/SafeDose` | not used; this audit is of Shehar Bano's project only |
 
 ## Issues found and fixed in this audit
 1. Token sent in plain text: replaced by HMAC-SHA256 challenge-response with mutual proof.
 2. Pump target not leased while the sensor was frozen: lease check moved first (FI-21).
-3. Orphaned controller kept infusing (QNX `getppid` lesson): `kill(ppid,0)` probe (FI-20).
+3. Orphaned controller kept infusing (our first orphan check never fired): `kill(ppid,0)` probe (FI-20).
 4. Fake pulses from other processes: sender checked (FI-22).
 5. Logging under the safety mutex: moved to a logger thread, with rotation.
 6. Latch lost on supervisor restart: persisted with `fsync` (FI-19).

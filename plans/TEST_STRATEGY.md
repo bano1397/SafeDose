@@ -1,5 +1,7 @@
 # Test strategy
 
+> Planning document written before implementation. Some names and paths changed during the build; the docs in `docs/` describe the final code.
+
 ## Principles
 - **Tests run on QNX.** Host runs exist only for speed. Results come from actual runs and are never written by hand. Anything not executed is marked NOT RUN.
 - **Every report records:** test ID, purpose, preconditions, steps, expected, actual, PASS/FAIL, and an excerpt of the log.

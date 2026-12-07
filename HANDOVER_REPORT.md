@@ -7,7 +7,7 @@
 | Unit, fault-injection, security and bridge tests | DONE, all passing (section E) |
 | Bridge and dashboard (7 views + advisory analyst) | DONE; checked in Chrome on the live stack (section E) |
 | Docs, LICENSE, .gitignore, demo script, Devpost text | DONE (drafts for your review) |
-| Git commit, GitHub repo, push | NOT DONE: needs your authorisation |
+| Git commit, GitHub repo, push | DONE: commit 2aebd59 pushed to the public repo github.com/bano1397/SafeDose. The doc corrections from the pre-submission audit are local, NOT pushed yet. |
 | Demo video, YouTube | NOT DONE: you record it |
 | Devpost submission | NOT DONE: you submit and tick the boxes |
 
@@ -28,8 +28,8 @@ See `docs/ARCHITECTURE.md`. In short, the processes are isolated and talk throug
 ## D. QNX proof
 See `docs/QNX_IMPLEMENTATION.md`. The evidence:
 - QNX unit test run with `uname`: `QNX qnxdemo 8.0.0 ... x86_64`, in `artifacts/test_reports/clean_run_2/unit_qnx_run.txt`.
-- Second lesson: `getppid()` does not change on QNX after the parent dies; found by FI-20, fixed with a `kill(ppid, 0)` probe.
-- QNX-specific lesson, a hung resource manager versus `TimerTimeout`: found by FI-12, fixed with SR-17. The failing runs are kept.
+- Second bug found by testing: our first orphan check (watching `getppid()`) never fired in FI-20; replaced by a direct parent liveness probe, `kill(ppid, 0)`.
+- Design mistake found by testing: relying on `TimerTimeout` alone for a hung resource manager: found by FI-12, fixed with SR-17. The failing runs are kept.
 
 ## E. Test table
 | Suite | Result |
@@ -42,7 +42,7 @@ See `docs/QNX_IMPLEMENTATION.md`. The evidence:
 | Demo sequence check (D-01..D-12, live QNX) | 12/12 |
 | Dashboard in browser (Chrome, live stack) | Overview, Fault Lab kill, Recovery Timeline, Audit Log, Replay scrubbing and CSV export (0 formula cells) checked. Other browsers NOT TESTED. |
 
-Each line was run twice from a clean build with identical results: `artifacts/test_reports/clean_run_1/` and `clean_run_2/` (`FINAL_TEST_RESULTS.md`).
+Each line was run four times from a clean build with identical results: `artifacts/test_reports/clean_run_1/` to `clean_run_4/` (`FINAL_TEST_RESULTS.md`). The pre-submission audit is in `FINAL_PRE_SUBMISSION_AUDIT.md`.
 
 Details are in `docs/TESTING.md`.
 

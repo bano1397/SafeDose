@@ -1,0 +1,14 @@
+RESULT D-01 PASS bridge authenticated to the QNX gateway (protocol 2)
+RESULT D-02 PASS controller validated the sensor and waits for the operator
+RESULT D-03 PASS dose before ACK rejected NOT_READY
+RESULT D-04 PASS operator ACK -> READY
+RESULT D-05 PASS dose accepted, pump 50 mL/h
+RESULT D-06 PASS sensor driver killed -> SAFE_HOLD, pump 0
+RESULT D-07 PASS driver restarted and re-validated; stops at AWAITING_ACK, not READY
+RESULT D-08 PASS channel disagreement -> SAFE_HOLD (SR-16)
+RESULT D-09 PASS recovered and acknowledged
+RESULT D-10 PASS hung driver -> watchdog SAFE_HOLD, pump 0
+RESULT D-11 PASS supervisor killed the hung driver; recovery back to AWAITING_ACK
+RESULT D-12 PASS audit trail holds the SR-16 event
+SUMMARY total=12 pass=12 fail=0
+demo_check wall seconds: 21

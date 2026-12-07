@@ -20,7 +20,7 @@ When sensor software in a safety system crashes, restarting it is easy. Trusting
 | `qnx/safedose_ctl` | controller: 10 Hz control thread, watchdog thread, message server, PI mutex |
 | `qnx/safedose_sup` | supervisor: spawn, crash and hang detection, bounded restart, latch |
 | `qnx/safedose_gw` | TCP gateway (loopback only, reached through SSH) with mutual HMAC-SHA256 challenge-response and a command allow-list |
-| `qnx/tools/sd_cli` | command-line client used by tests and the operator |
+| `qnx/tools/sd_cli.c` | command-line client used by tests and the operator |
 | `bridge/` | Node bridge on the Mac (standard library only) |
 | `dashboard/` | React dashboard: overview, live monitoring, controls, fault lab, recovery timeline, replay, audit log |
 
@@ -45,7 +45,7 @@ Two clean runs from a fresh build gave identical results (`FINAL_TEST_RESULTS.md
 | `posix_spawn`, `waitpid`, hang detection | `qnx/safedose_sup/main.c`: `spawn_child`, `reap`, `ping_thread`, `check_hang` | FI-05, FI-06, FI-10, FI-12 |
 | Client identity (`ConnectClientInfoExt`) | `safedose_ctl/main.c`: `handle_pulse` | FI-22 |
 | slog2 | `qnx/common/sd_log.c` | `slog2info -b safedose_ctl` |
-| QNX-specific lessons found by testing | `docs/QNX_IMPLEMENTATION.md` | the failing runs kept in `artifacts/test_reports/` |
+| Design mistakes found by testing on QNX | `docs/QNX_IMPLEMENTATION.md` | the failing runs kept in `artifacts/test_reports/` |
 
 ## Quick start
 See `docs/BUILD_AND_RUN.md`. In short:

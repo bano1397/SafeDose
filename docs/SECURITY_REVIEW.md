@@ -23,7 +23,7 @@ Two independent reviewers, both with read-only access: one covering QNX and safe
 | # | Severity | Finding | Status |
 |---|---|---|---|
 | A1 | High | The pump-target lease was skipped while the sensor was in the stale fault, so a controller crash during a stale fault left the target non-zero. | **Fixed.** The lease check runs first in every mode. Test FI-21. |
-| A2 | High | If only the supervisor crashed, the controller kept infusing, unsupervised, and ignored any new supervisor. | **Fixed.** The controller stops the pump, latches and exits; the sensor exits; a new supervisor starts cleanly. Test FI-20. The first fix used `getppid()`, which does not change on QNX; FI-20 caught that, and the final fix probes the parent with `kill(ppid,0)`. |
+| A2 | High | If only the supervisor crashed, the controller kept infusing, unsupervised, and ignored any new supervisor. | **Fixed.** The controller stops the pump, latches and exits; the sensor exits; a new supervisor starts cleanly. Test FI-20. The first fix's check (watching `getppid()`) never fired in our test; FI-20 caught that, and the final fix probes the parent with `kill(ppid,0)`. |
 | A3 | High | CSV formula injection in the Audit export. | **Fixed.** Cells starting with `= + - @`, tab or CR get a `'` prefix. Checked in the browser (0 formula cells in a 54-row export). |
 | A4 | High | The gateway gave no proof of identity, so any program listening on the tunnel port received the token. | **Fixed.** Protocol 2 mutual HMAC (tests SEC-09, SEC-10, GW-06, bridge "impostor gateway"). The remaining relay limit is documented (KNOWN_LIMITATIONS item 10). |
 | A5 | Medium | `free()` was used on `ConnectClientInfoExt` memory. | **Fixed.** `ClientInfoExtFree()`. |

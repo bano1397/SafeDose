@@ -21,10 +21,10 @@ Every program below is built with `qcc -Vgcc_ntox86_64` from QNX SDP 8.0 and run
 | `slog2` system logger | all programs (`qnx/common/sd_log.c`) | Read with `slog2info -b safedose_ctl` etc. |
 | `io-sock` TCP sockets | gateway | Dashboard link; the safety processes never touch the network. |
 
-## A QNX lesson found by testing (FI-12)
+## A design mistake found by testing (FI-12)
 The first version relied on `TimerTimeout` alone to bound the `devctl()` call to the sensor. Fault-injection test FI-12 (hung driver) failed: the controller stayed REPLY-blocked, stayed in READY and kept the pump running, and the supervisor's PING blocked as well.
 
-The reason: the resource-manager framework creates its channel with `_NTO_CHF_UNBLOCK`. When a client's timeout fires, the kernel sends the server an unblock pulse and the client stays REPLY-blocked until the server answers it. A hung driver never answers. So a client-side timeout cannot, on its own, bound a call into a driver that has stopped working.
+The reason, as the QNX documentation describes it: the resource-manager framework creates its channel with `_NTO_CHF_UNBLOCK`. When a client's timeout fires, the kernel sends the server an unblock pulse and the client stays REPLY-blocked until the server answers it. A hung driver never answers. Our design mistake was to expect a client-side timeout alone to bound a call into a driver that has stopped working.
 
 The fix uses QNX's process and thread model instead of trusting the blocked call:
 1. **Controller watchdog thread** (priority 21, above the control thread). If no control cycle has completed for 300 ms, it records a sensor I/O failure itself, which puts the controller in SAFE_HOLD and the pump at 0 (new rule SR-17).
@@ -32,8 +32,8 @@ The fix uses QNX's process and thread model instead of trusting the blocked call
 
 After the fix FI-12 passes, and the whole suite passes (`artifacts/test_reports/fi_qnx_run.txt`). The failing runs are kept as evidence in `artifacts/test_reports/fi_qnx_run1_before_fixes.txt` and `fi_qnx_run3_before_sup_fix.txt`.
 
-## A second QNX lesson (FI-20, release audit)
-To stop an unsupervised controller, the first version checked whether `getppid()` had changed. On QNX 8.0 in this setup it did not change after the supervisor was killed, so the orphaned controller stayed in READY and kept infusing. FI-20 caught it. The final code checks directly whether the original parent is alive, with `kill(ppid, 0)` returning `ESRCH`. The controller and sensor then stop and exit.
+## A second bug found by testing (FI-20, release audit)
+To stop an unsupervised controller, the first version checked whether `getppid()` had changed. In our test that check never fired after the supervisor was killed, so the orphaned controller stayed in READY and kept infusing. We did not investigate why; we replaced the indirect check with a direct one. FI-20 caught it. The final code checks directly whether the original parent is alive, with `kill(ppid, 0)` returning `ESRCH`. The controller and sensor then stop and exit.
 
 ## Processes
 

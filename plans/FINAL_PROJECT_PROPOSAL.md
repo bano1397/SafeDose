@@ -1,5 +1,7 @@
 # SafeDose: final project proposal (Phase 0)
 
+> Planning document written before implementation. Some names and paths changed during the build; the docs in `docs/` describe the final code.
+
 **SafeDose, a QNX 8.0 Fault-Resilient Infusion Safety Simulator**, by Shehar Bano. Category: **Robotics & Medical**. Bonus target: **Best use of QNX-specific Technologies**.
 
 > Engineering simulation and educational demonstrator. Not a medical device, not clinically validated, not certified.

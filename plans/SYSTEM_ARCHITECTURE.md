@@ -1,5 +1,7 @@
 # SafeDose system architecture
 
+> Planning document written before implementation. Some names and paths changed during the build; the docs in `docs/` describe the final code.
+
 ## Component dependency diagram
 ```
  QNX 8.0 guest (QEMU x86_64)                                            Mac host (Apple Silicon)

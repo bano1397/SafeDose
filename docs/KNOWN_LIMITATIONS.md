@@ -9,7 +9,7 @@ Each item was checked against the code during the final release audit on 2026-12
 
 ## Safety
 4. **Supervisor is still a single point of supervision. Status: Reduced.** If `safedose_sup` dies, the controller and sensor notice that their parent has gone. The controller stops the pump, latches and exits; the sensor exits (test FI-20). Nothing restarts the supervisor itself: an operator must start it again. A real system would use a hardware watchdog or the QNX High Availability Manager.
-   *Found during the audit:* on QNX, `getppid()` did not change when the parent died, so the first version of this check never fired. The final code probes the original parent with `kill(ppid, 0)`.
+   *Found during the audit:* the first version of this check, which watched `getppid()`, never fired in FI-20. The final code probes the original parent with `kill(ppid, 0)`.
 5. **Freshness trusts the sensor's own capture clock.** Each sample carries the sensor's `CLOCK_MONOTONIC` capture time (`t_ms`).
    - A sensor that freezes its clock while the sequence number keeps advancing is caught as stale after 300 ms.
    - A capture time that goes backwards is rejected as CORRUPT (UT-VAL-17).
@@ -38,4 +38,4 @@ Each item was checked against the code during the final release audit on 2026-12
 14. **Event ids restart at 1 when the controller restarts.** The log file keeps both runs in order. The dashboard and the analyst select by id, so a range can mix two controller runs.
 15. **Logging is decoupled but can lose events under pressure.** File writes happen in a low-priority logger thread, outside the control mutex. If the logger falls more than 512 events behind, the oldest events leave the ring before they are written. They are counted in `log_lost`, but no alarm is raised.
     - Rotation keeps `events.log.1` to `.3` at 1 MB each; anything older is dropped.
-16. **AI analyst is advisory and unreliable.** It runs only on a local Ollama model and has no path to commands. It was verified live that calling it changed no state, events or dose count. In tests its prose sometimes misstated the order of events. Never use it as evidence.
+16. **AI analyst is advisory and unreliable.** It runs only on a local Ollama model and has no path to commands. It was verified live that calling it changed no state, events or dose count. In tests its prose sometimes misstated the order of events. Never use it as evidence. In the pre-submission test it also said the system was "ready to accept new dose requests" while it was in AWAITING_ACK. Do not use its text as evidence.

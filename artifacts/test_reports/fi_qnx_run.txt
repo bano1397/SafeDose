@@ -7,7 +7,7 @@ RESULT FI-05 PASS driver crash: SENSOR_DOWN, SAFE_HOLD (SR-8), pump 0
 RESULT FI-06 PASS driver restarted by supervisor; RECOVERY -> VALIDATION -> AWAITING_ACK, never READY on its own (SR-11)
 RESULT FI-08 PASS AWAITING_ACK: dose rejected until operator ACK
 RESULT FI-09 PASS operator ACK -> READY
-RESULT FI-07 PASS fault during validation: SAFE_HOLD, validation restarts from zero (v1=11 v2=2)
+RESULT FI-07 PASS fault during validation: SAFE_HOLD, validation restarts from zero (v1=12 v2=2)
 RESULT FI-14 PASS channel A/B disagreement: SAFE_HOLD (SR-16), pump 0
 RESULT FI-15 PASS occlusion flag: pump stopped, state SAFE_HOLD (SR-5)
 RESULT FI-16 PASS repeated implausible changes: SAFE_HOLD (SR-3)

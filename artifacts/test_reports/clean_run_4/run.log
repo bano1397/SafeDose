@@ -1,0 +1,21 @@
+start Mon Dec  7 15:30:57 PKT 2026
+== host unit tests
+SUMMARY total=51 pass=51 fail=0
+== QNX clean build
+built
+== deploy
+deployed
+== QNX unit tests
+SUMMARY total=51 pass=51 fail=0
+== QNX fault injection
+SUMMARY total=24 pass=24 fail=0
+== gateway + security
+SUMMARY total=17 pass=17 fail=0
+== bridge tests
+ℹ tests 21
+ℹ pass 21
+ℹ fail 0
+reports copied to artifacts/test_reports/clean_run_4
+== failures:
+none
+regression end Mon Dec  7 15:34:02 PKT 2026

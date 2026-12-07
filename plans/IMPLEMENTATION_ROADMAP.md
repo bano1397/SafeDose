@@ -1,5 +1,7 @@
 # Implementation roadmap
 
+> Planning document written before implementation. Some names and paths changed during the build; the docs in `docs/` describe the final code.
+
 Today is Mon 7 Dec 2026. We submit on Mon 14 Dec. Tue 15 Dec is a buffer; the hard deadline is 14:00 ET, which is 00:00 PKT on 16 Dec. This is a solo build, and Codegeist (due 23 Dec) runs in parallel.
 
 | Day | Date | Goals | Exit check (evidence) | Cut line if late |

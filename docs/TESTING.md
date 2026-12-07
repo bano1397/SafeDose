@@ -30,8 +30,8 @@ No timing figures are recorded or claimed (QNX licence).
 
 ## Failures found and fixed (failing runs are kept)
 1. The supervisor killed every restarted sensor because of an unsigned time underflow (FI-06). Run kept: `artifacts/test_reports/fi_qnx_run1_before_fixes.txt`.
-2. A hung driver left the pump running: `TimerTimeout` cannot unblock a client of a hung resource manager (FI-12). Fixed with a watchdog thread and a separate PING thread. Run kept: `fi_qnx_run3_before_sup_fix.txt`.
-3. The orphan check based on `getppid()` never fired on QNX (FI-20, final audit). Fixed with a parent liveness probe.
+2. A hung driver left the pump running: our design relied on `TimerTimeout`, which by design waits for the driver's reply to the unblock pulse, and a hung driver never replies (FI-12). Fixed with a watchdog thread and a separate PING thread. Run kept: `fi_qnx_run3_before_sup_fix.txt`.
+3. The orphan check based on `getppid()` never fired in our test (FI-20, final audit). Fixed with a parent liveness probe.
 4. The two review rounds are listed in `SECURITY_REVIEW.md`, each with its test.
 5. Weak tests were tightened (FI-07, FI-10, FI-11b; two gateway tests in the first round).
 
