@@ -1,0 +1,54 @@
+RESULT UT-CRC-01 PASS CRC-16/CCITT-FALSE known vector '123456789' = 0x29B1
+RESULT UT-CRC-02 PASS sealed sample CRC verifies; one flipped bit breaks it
+RESULT UT-VAL-01 PASS valid first sample is OK
+RESULT UT-VAL-02 PASS wrong received size is CORRUPT (SR-4)
+RESULT UT-VAL-03 PASS bad CRC is CORRUPT (SR-4)
+RESULT UT-VAL-04 PASS bad version / size / reserved is CORRUPT
+RESULT UT-VAL-05 PASS sequence 0 is CORRUPT
+RESULT UT-VAL-06 PASS timestamp in the future is CORRUPT
+RESULT UT-VAL-07 PASS sequence going backwards is CORRUPT
+RESULT UT-VAL-08 PASS same sample re-read while fresh is REPEAT (no new information)
+RESULT UT-VAL-09 PASS same sample re-read after the freshness limit is STALE (SR-1)
+RESULT UT-VAL-10 PASS new sequence with an old timestamp is STALE; 300 ms boundary OK, 301 ms stale
+RESULT UT-VAL-11 PASS occlusion or air-in-line flag is FLAG (SR-5)
+RESULT UT-VAL-12 PASS impossible values on either channel are RANGE (SR-2)
+RESULT UT-VAL-13 PASS redundant channels disagreeing beyond max(5 mL/h, 10%) is DISAGREE (SR-16)
+RESULT UT-VAL-14 PASS change larger than 50 mL/h per sample is SPIKE (SR-3); exactly 50 is OK
+RESULT UT-VAL-15 PASS rate-of-change tolerance scales with missed samples (bounded)
+RESULT UT-VAL-16 PASS reason and rule mapping covers every failure result
+RESULT UT-VAL-17 PASS new sample with an older capture time than the previous one is CORRUPT (SR-4)
+RESULT UT-STATE-01 PASS start-up: INITIALIZING then SAFE_HOLD with reason STARTUP (SR-12)
+RESULT UT-STATE-02 PASS full recovery path: SAFE_HOLD > PENDING > VALIDATION(50) > AWAITING_ACK > ACK > READY
+RESULT UT-STATE-03 PASS invalid sample during validation returns to SAFE_HOLD and resets the count (SR-11)
+RESULT UT-STATE-04 PASS invalid sample while AWAITING_ACK returns to SAFE_HOLD
+RESULT UT-STATE-05 PASS acknowledgement is rejected outside AWAITING_ACK
+RESULT UT-STATE-06 PASS acknowledgement needs fresh data
+RESULT UT-STATE-07 PASS READY + impossible value: SAFE_HOLD, pump stopped (SR-2, SR-9)
+RESULT UT-STATE-08 PASS READY + flag / disagreement / I/O failure: SAFE_HOLD
+RESULT UT-STATE-09 PASS stale data: WARNING and dose rejected; stale for 1 s: SAFE_HOLD (SR-1)
+RESULT UT-STATE-10 PASS WARNING clears after 10 clean samples; infusion is NOT resumed automatically
+RESULT UT-STATE-11 PASS 3 spikes within 2 s: SAFE_HOLD; spikes spread out do not escalate (SR-3)
+RESULT UT-STATE-12 PASS corrupt samples: 1-2 WARNING, 3 consecutive SAFE_HOLD; a good sample resets the run (SR-4)
+RESULT UT-STATE-13 PASS sensor down: SAFE_HOLD; samples cannot start recovery until sensor up (SR-8, SR-11)
+RESULT UT-STATE-14 PASS restart-limit latch: stays SAFE_HOLD, recovery and dosing refused until latch cleared (SR-10)
+RESULT UT-STATE-15 PASS dose limits: rate 0.1-500 mL/h, VTBI 0.1-1000 mL; boundaries accepted (SR-6)
+RESULT UT-STATE-16 PASS dose needs a fresh valid sample even in READY (SR-0)
+RESULT UT-STATE-17 PASS infusion completes after the requested volume and the pump stops
+RESULT UT-STATE-18 PASS a re-created controller never starts in READY (SR-12)
+RESULT UT-STATE-19 PASS REPEAT samples change nothing
+RESULT UT-STATE-20 PASS shutdown from any state; later samples and commands have no effect
+RESULT UT-STATE-21 PASS every state x every sample result: READY only reachable from READY/WARNING with OK
+INFO UT-STATE-22 accepted_doses=107
+RESULT UT-STATE-22 PASS 200k random events: dose only accepted in READY with fresh data; pump>0 only in READY; READY entered only via ACK or WARNING-clear
+RESULT UT-SUP-01 PASS 3 restarts allowed with backoff 500/1000/2000 ms; 4th failure in window latches
+RESULT UT-SUP-02 PASS failures spread beyond the window do not latch
+RESULT UT-SUP-03 PASS latched policy refuses until operator reset, then allows again
+RESULT UT-SUP-04 PASS backoff is capped at the maximum
+RESULT UT-EVT-01 PASS event ring returns events after an id, oldest first
+RESULT UT-EVT-02 PASS ring wrap keeps the newest 512 events
+RESULT UT-EVT-03 PASS JSON escaping of quotes, backslashes and control characters
+RESULT UT-EVT-04 PASS event JSON is complete; truncation is reported
+RESULT UT-SHA-01 PASS SHA-256 FIPS 180-4 vectors ("abc", 448-bit message)
+RESULT UT-SHA-02 PASS HMAC-SHA256 RFC 4231 test case 2 and a 131-byte key (case 6)
+SUMMARY total=51 pass=51 fail=0
+QNX qnxdemo 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64

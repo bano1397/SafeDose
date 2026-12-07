@@ -1,0 +1,5 @@
+stopped vite (40594)
+stopped bridge (40593)
+stopped tunnel (40583)
+stopped
+mac_listeners=0 qnx_procs=0 (checked after run 1)

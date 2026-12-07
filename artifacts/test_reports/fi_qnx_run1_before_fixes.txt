@@ -1,0 +1,19 @@
+RESULT FI-01 PASS start (RECOVERY_VALIDATION) rejects dose; after validation + ACK READY accepts dose
+RESULT FI-01b PASS pump output 50.000 mL/h while infusing in READY
+RESULT FI-02 PASS stale data: dose rejected, SAFE_HOLD (SR-1), pump 0
+RESULT FI-03 PASS out-of-range reading: SAFE_HOLD (SR-2), pump 0
+RESULT FI-04 PASS corrupt samples discarded, SAFE_HOLD (SR-4), controller still running
+RESULT FI-05 PASS driver crash: SENSOR_DOWN, SAFE_HOLD (SR-8), pump 0
+RESULT FI-06 FAIL seen_ready=0 state=SAFE_HOLD restarts=3
+RESULT FI-08 PASS AWAITING_ACK: dose rejected until operator ACK
+RESULT FI-09 FAIL state=SAFE_HOLD
+RESULT FI-07 FAIL state=SAFE_HOLD v1=0 v2=0
+RESULT FI-14 FAIL state=SAFE_HOLD pump=0
+RESULT FI-15 FAIL state=SAFE_HOLD pump=0
+RESULT FI-16 FAIL state=SAFE_HOLD pump=0
+RESULT FI-12 FAIL state=SAFE_HOLD pump=0 hangs=0->0
+RESULT FI-11 PASS controller crash: supervisor restarted it, starts in SAFE_HOLD, pump 0 (SR-12)
+RESULT FI-10 PASS 5 crashes: 3 restarts, then latched UNAVAILABLE (SR-10); dosing refused
+RESULT FI-10b FAIL state=SAFE_HOLD latched=1
+RESULT FI-17 PASS driver rejects unknown fault name and over-long write
+SUMMARY total=18 pass=10 fail=8

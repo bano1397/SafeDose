@@ -1,0 +1,13 @@
+build/
+node_modules/
+dashboard/dist/
+*.gcda
+*.gcno
+.env
+.env.*
+*.pem
+id_*
+token
+artifacts/recordings/*.jsonl
+.DS_Store
+.run/

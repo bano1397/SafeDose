@@ -1,0 +1,29 @@
+✔ allow-list: known commands pass, unknown are refused (0.532291ms)
+✔ extra keys are stripped from forwarded commands (0.045958ms)
+✔ dose_start validation: types and ranges (0.086042ms)
+✔ fault name allow-list (0.818958ms)
+✔ CSRF origin check (0.093917ms)
+✔ recording names: strict regex, no traversal (0.961334ms)
+✔ line splitter handles partial chunks (0.0845ms)
+✔ authenticates with the token and relays status + event history (42.290375ms)
+✔ POST /api/cmd forwards allowed commands and returns the gateway reply (1.913458ms)
+✔ unknown command and bad ranges are refused before reaching the gateway (2.488833ms)
+✔ CSRF: missing or foreign Origin refused; wrong content type refused (1.446542ms)
+✔ body larger than 1 KB is refused (0.429416ms)
+✔ recordings: list, fetch, and traversal blocked (103.343833ms)
+✔ static dashboard served; traversal outside dist falls back safely (1.214292ms)
+✔ foreign Host header is refused (0.95075ms)
+✔ analyst reports unavailable when no local Ollama is reachable (1.094125ms)
+✔ SSE stream delivers a snapshot then live messages (1.985208ms)
+✔ reconnects after the gateway drops the connection (56.021542ms)
+✔ wrong token: gateway closes, bridge never reports link up (406.807875ms)
+✔ impostor gateway that does not know the token: link never up, nothing relayed (405.957ms)
+✔ silent peer that never sends a challenge: handshake times out, link not up (5604.7885ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11147.542125

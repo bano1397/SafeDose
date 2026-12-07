@@ -1,0 +1,7 @@
+flowsensor first run on the QNX 8.0 QEMU x86_64 guest, 2026-12-06 (development session).
+Observed: /dev/flow0 created (crw-rw-rw- at the time; now 0600 after the review fix), cat returned
+"seq=.. flow_a=.. flow_b=.. fault=none", "target 50" ramped the flow to 50.000, "fault disagree" made
+channel B about 80, an unknown fault name was refused, a second instance exited with status 2, SIGTERM
+removed /dev/flow0, and slog2info -b flowsensor showed the log lines.
+(This note was recreated on 2026-12-07 after it was deleted by mistake during the audit; the
+original was also a hand-written summary, not captured output.)

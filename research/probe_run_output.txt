@@ -1,0 +1,5 @@
+[client] reply=43; now exiting without name_close
+[srv] name_attach probe_ctl chid=1
+[rm] /dev/probe0 attached
+[srv] msg type=0x200 value=42
+[srv] pulse code=-33 (DISCONNECT: client died/closed)

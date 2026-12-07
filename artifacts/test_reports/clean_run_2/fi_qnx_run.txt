@@ -1,0 +1,25 @@
+RESULT FI-01 PASS start (RECOVERY_VALIDATION) rejects dose; after validation + ACK READY accepts dose
+RESULT FI-01b PASS pump output 50.000 mL/h while infusing in READY
+RESULT FI-02 PASS stale data: dose rejected, SAFE_HOLD (SR-1), pump 0
+RESULT FI-03 PASS out-of-range reading: SAFE_HOLD (SR-2), pump 0
+RESULT FI-04 PASS corrupt samples discarded, SAFE_HOLD (SR-4), controller still running
+RESULT FI-05 PASS driver crash: SENSOR_DOWN, SAFE_HOLD (SR-8), pump 0
+RESULT FI-06 PASS driver restarted by supervisor; RECOVERY -> VALIDATION -> AWAITING_ACK, never READY on its own (SR-11)
+RESULT FI-08 PASS AWAITING_ACK: dose rejected until operator ACK
+RESULT FI-09 PASS operator ACK -> READY
+RESULT FI-07 PASS fault during validation: SAFE_HOLD, validation restarts from zero (v1=11 v2=2)
+RESULT FI-14 PASS channel A/B disagreement: SAFE_HOLD (SR-16), pump 0
+RESULT FI-15 PASS occlusion flag: pump stopped, state SAFE_HOLD (SR-5)
+RESULT FI-16 PASS repeated implausible changes: SAFE_HOLD (SR-3)
+RESULT FI-12 PASS hung driver: I/O timeout -> SAFE_HOLD (SR-8); supervisor detected hang and restarted driver
+RESULT FI-18 PASS second dose request while infusing refused (ALREADY_INFUSING)
+RESULT FI-11b PASS controller killed while infusing: sensor-side pump target lease expired, target 0
+RESULT FI-11 PASS controller crash: supervisor restarted it, starts in RECOVERY_VALIDATION, pump 0 (SR-12)
+RESULT FI-10 PASS 5 crashes: 3 restarts, then latched UNAVAILABLE (SR-10); dosing refused
+RESULT FI-22 PASS spoofed LATCH_CLEARED pulse from sd_cli ignored; latch kept
+RESULT FI-19 PASS supervisor restarted: SENSOR_UNAVAILABLE latch restored from file, sensor not started, dosing refused (SR-10)
+RESULT FI-10b PASS operator latch reset: sensor restarted, validation runs again
+RESULT FI-21 PASS stale fault + controller crash: sensor-side pump target fell to 0
+RESULT FI-20 PASS supervisor killed: orphaned controller stopped the pump and exited, sensor exited; new supervisor recovered to validation
+RESULT FI-17 PASS driver rejects unknown fault name and over-long write
+SUMMARY total=24 pass=24 fail=0
