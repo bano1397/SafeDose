@@ -113,6 +113,7 @@ typedef enum {
     SD_R_BAD_REQUEST,
     SD_R_LATCHED,            /* request refused because sensor latched unavailable */
     SD_R_ALREADY_INFUSING,   /* SR-6: a running infusion must be stopped before a new one starts */
+    SD_R_NOT_AUTHORIZED,     /* SR-19: only root (the gateway, sd_cli) may start a dose, acknowledge or inject process faults */
     SD_R__COUNT
 } sd_reason_t;
 

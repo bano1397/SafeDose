@@ -53,8 +53,8 @@ Code under test: commit `2aebd59`, which is the same commit as `origin/main`. On
 ## Changes made in this audit (all local, none pushed)
 1. **Licence wording.** Docs and the Devpost text said how QNX's `getppid()` behaves. That reads as a functional evaluation of QNX software, which licence §4.6(i) forbids. It is reworded as our own bug. The hung-driver text now presents the timeout as a design mistake of ours, citing the QNX documentation.
 2. **Demo script.** After a driver kill, SAFE_HOLD lasts under a second. The script now says so and points to the Recovery Timeline.
-3. **Privacy.** Removed a local folder path that named a family member from `FINAL_RELEASE_AUDIT.md`. It is already public in commit `2aebd59` and is removed from the current files on your next push. It stays in git history unless the history is rewritten.
-4. **Broken references.** Fixed 2 stale paths. Labelled the `plans/` folder as pre-implementation planning documents.
+3. **Privacy.** Removed a local folder path that named a family member from `docs/reports/FINAL_RELEASE_AUDIT.md`. It is already public in commit `2aebd59` and is removed from the current files on your next push. It stays in git history unless the history is rewritten.
+4. **Broken references.** Fixed 2 stale paths. Labelled the `docs/reports/plans/` folder as pre-implementation planning documents.
 5. **Docs updated.** Updated the counts and evidence paths. Added `submission/DEVPOST_CHECKLIST.md` and this file.
 
 No code changed, so no rebuild was needed. Runs 3 and 4 tested the exact code on GitHub.

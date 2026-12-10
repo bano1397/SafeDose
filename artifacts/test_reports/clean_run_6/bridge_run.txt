@@ -1,0 +1,30 @@
+✔ allow-list: known commands pass, unknown are refused (0.966833ms)
+✔ extra keys are stripped from forwarded commands (0.055333ms)
+✔ dose_start validation: types and ranges (0.094625ms)
+✔ fault name allow-list (0.385667ms)
+✔ CSRF origin check (0.075083ms)
+✔ recording names: strict regex, no traversal (3.03575ms)
+✔ line splitter handles partial chunks (0.092708ms)
+✔ authenticates with the token and relays status + event history (42.714708ms)
+✔ POST /api/cmd forwards allowed commands and returns the gateway reply (1.890709ms)
+✔ unknown command and bad ranges are refused before reaching the gateway (1.959708ms)
+✔ CSRF: missing or foreign Origin refused; wrong content type refused (2.122458ms)
+✔ body larger than 1 KB is refused (0.398417ms)
+✔ recordings: list, fetch, and traversal blocked (104.126625ms)
+✔ static dashboard served; traversal outside dist falls back safely (1.113375ms)
+✔ foreign Host header is refused (1.059042ms)
+✔ analyst reports unavailable when no local Ollama is reachable (0.916208ms)
+✔ SSE stream delivers a snapshot then live messages (4.84425ms)
+✔ reconnects after the gateway drops the connection (55.116875ms)
+✔ wrong token: gateway closes, bridge never reports link up (403.890875ms)
+✔ impostor gateway that does not know the token: link never up, nothing relayed (404.715167ms)
+✔ silent peer that never sends a challenge: handshake times out, link not up (5605.824584ms)
+✔ AI analyst cannot command the system, even when the model output asks it to (SR-20 isolation) (338.635375ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11168.655708

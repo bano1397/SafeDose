@@ -31,6 +31,9 @@ When sensor software in a safety system crashes, restarting it is easy. Trusting
 | `bridge/` | Node bridge on the Mac (standard library only) |
 | `dashboard/` | React dashboard: overview, live monitoring, controls, fault lab, recovery timeline, replay, audit log |
 
+## Architecture
+![SafeDose architecture: four QNX processes, the safety controller decides, the Mac only displays](docs/img/architecture.png)
+
 ## Screenshots
 Frames from the live demo recording (QNX 8.0 guest in QEMU, dashboard on the Mac).
 
@@ -45,16 +48,16 @@ Frames from the live demo recording (QNX 8.0 guest in QEMU, dashboard on the Mac
 The four SafeDose processes on QNX 8.0, and a live read of the `/dev/flow0` resource manager.
 
 ## Tested on QNX (QEMU x86_64)
-Five clean runs from a fresh build gave the same results (`FINAL_TEST_RESULTS.md`, raw output in `artifacts/test_reports/clean_run_1` to `clean_run_5`). Run 5 (11 Dec) adds unit test UT-STATE-23, so the unit suites have 52 tests from run 5 on:
+Six clean runs from a fresh build passed every suite (`docs/reports/FINAL_TEST_RESULTS.md`, raw output in `artifacts/test_reports/clean_run_1` to `clean_run_6`). Tests were added along the way, so the latest run (run 6, 11 Dec) has more tests than runs 1-4:
 
 | Suite | Where | Result |
 |---|---|---|
 | Unit tests built with qcc | QNX 8.0 guest | 52/52 (runs 1-4: 51/51) |
-| Fault injection and recovery | QNX 8.0 guest | 24/24 |
+| Fault injection and recovery | QNX 8.0 guest | 25/25 (runs 1-5: 24/24) |
 | Gateway protocol and security | Mac client to QNX gateway | 17/17 |
 | Demo sequence through the whole stack | Mac to QNX, live | 12/12 |
 | Unit tests (same code, cc) | Mac | 52/52 (runs 1-4: 51/51) |
-| Bridge tests | Mac | 21/21 |
+| Bridge tests | Mac | 22/22 (runs 1-5: 21/21) |
 
 ## Evidence of QNX use (for reviewers)
 | QNX feature | File and function | How to see it |
@@ -64,7 +67,7 @@ Five clean runs from a fresh build gave the same results (`FINAL_TEST_RESULTS.md
 | Message passing and pulses | `safedose_ctl/main.c`: `server_thread`, `handle_pulse`; `safedose_sup/main.c`: `ctl_pulse`, `handle_msg` | `sd_cli status`, FI-05, FI-22 |
 | Timer pulses, `SCHED_FIFO`, priority-inheritance mutex | `safedose_ctl/main.c`: `control_thread`, `watchdog_thread`, `main` | FI-12 (watchdog) |
 | `posix_spawn`, `waitpid`, hang detection | `qnx/safedose_sup/main.c`: `spawn_child`, `reap`, `ping_thread`, `check_hang` | FI-05, FI-06, FI-10, FI-12 |
-| Client identity (`ConnectClientInfoExt`) | `safedose_ctl/main.c`: `handle_pulse` | FI-22 |
+| Client identity (`ConnectClientInfoExt`) | `safedose_ctl/main.c`: `handle_pulse`, `sender_is_root`; `safedose_sup/main.c`: `sender_is_root` | FI-22 (pulses only from the supervisor), FI-23 (only root may dose, ACK or kill) |
 | slog2 | `qnx/common/sd_log.c` | `slog2info -b safedose_ctl` |
 | Design mistakes found by testing on QNX | `docs/QNX_IMPLEMENTATION.md` | the failing runs kept in `artifacts/test_reports/` |
 
@@ -91,7 +94,7 @@ scripts/run_demo.sh       # start QNX stack, tunnel, bridge and dashboard
 ```
 
 ## Documentation
-`docs/ARCHITECTURE.md`, `docs/SAFETY_DESIGN.md`, `docs/safety_requirements.md`, `docs/STATE_MACHINE.md`, `docs/QNX_IMPLEMENTATION.md`, `docs/COMMUNICATION_PROTOCOL.md`, `docs/BUILD_AND_RUN.md`, `docs/TESTING.md`, `docs/SECURITY_REVIEW.md`, `docs/KNOWN_LIMITATIONS.md`, `docs/TROUBLESHOOTING.md`.
+`docs/ARCHITECTURE.md`, `docs/SAFETY_DESIGN.md`, `docs/safety_requirements.md`, `docs/STATE_MACHINE.md`, `docs/QNX_IMPLEMENTATION.md`, `docs/COMMUNICATION_PROTOCOL.md`, `docs/BUILD_AND_RUN.md`, `docs/TESTING.md`, `docs/SECURITY_REVIEW.md`, `docs/KNOWN_LIMITATIONS.md`, `docs/TROUBLESHOOTING.md`. Audit and test reports, and the original plans, are in `docs/reports/`.
 
 ## Licence
 Apache-2.0. QNX SDP itself is not included and is used under its own free non-commercial licence; this repository publishes no QNX performance figures.

@@ -42,7 +42,7 @@ See `docs/QNX_IMPLEMENTATION.md`. The evidence:
 | Demo sequence check (D-01..D-12, live QNX) | 12/12 |
 | Dashboard in browser (Chrome, live stack) | Overview, Fault Lab kill, Recovery Timeline, Audit Log, Replay scrubbing and CSV export (0 formula cells) checked. Other browsers NOT TESTED. |
 
-Each line was run four times from a clean build with identical results: `artifacts/test_reports/clean_run_1/` to `clean_run_4/` (`FINAL_TEST_RESULTS.md`). The pre-submission audit is in `FINAL_PRE_SUBMISSION_AUDIT.md`.
+Each line was run four times from a clean build with identical results: `artifacts/test_reports/clean_run_1/` to `clean_run_4/` (`docs/reports/FINAL_TEST_RESULTS.md`). The pre-submission audit is in `docs/reports/FINAL_PRE_SUBMISSION_AUDIT.md`.
 
 Details are in `docs/TESTING.md`.
 
@@ -99,4 +99,4 @@ See `docs/KNOWN_LIMITATIONS.md`. In short:
 4. Submit on Devpost by 14 Dec.
 
 ## M. Verdict
-READY WITH DISCLOSED LIMITATIONS (see `FINAL_RELEASE_AUDIT.md`). The project is functionally complete and tested twice from clean on QNX 8.0 in QEMU. The remaining work is outward-facing: publishing, the video and the submission, and you control all three.
+READY WITH DISCLOSED LIMITATIONS (see `docs/reports/FINAL_RELEASE_AUDIT.md`). The project is functionally complete and tested twice from clean on QNX 8.0 in QEMU. The remaining work is outward-facing: publishing, the video and the submission, and you control all three.

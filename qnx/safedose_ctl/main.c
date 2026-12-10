@@ -332,6 +332,17 @@ static void handle_pulse(const struct _pulse *p, name_attach_t *att)
     pthread_mutex_unlock(&g_mx);
 }
 
+/* SR-19 (review finding, KNOWN_LIMITATIONS #9): any local process can connect to our name,
+   so commands that change therapy are only accepted from root (the gateway and sd_cli run as root).
+   Stopping a dose and reading status stay open to everyone: they cannot make the system less safe. */
+static int sender_is_root(int scoid)
+{
+    struct _client_info *ci = NULL;
+    int ok = ConnectClientInfoExt(scoid, &ci, 0) != -1 && ci && ci->cred.euid == 0;
+    if (ci) ClientInfoExtFree(&ci);
+    return ok;
+}
+
 static void *server_thread(void *arg)
 {
     name_attach_t *att = arg;
@@ -362,6 +373,13 @@ static void *server_thread(void *arg)
         }
         uint64_t now = sd_now_ms();
         sd_reply_t r = { 0, SD_R_OK };
+        if ((m.req.type == SD_MSG_DOSE_START || m.req.type == SD_MSG_OP_ACK) && !sender_is_root(info.scoid)) {
+            SD_LOGW("ctl: refused request %d from non-root pid %d (SR-19)", m.req.type, (int)info.pid);
+            r.reason = SD_R_NOT_AUTHORIZED;
+            r.result = (int32_t)r.reason;
+            MsgReply(rcvid, EOK, &r, sizeof r);
+            continue;
+        }
         pthread_mutex_lock(&g_mx);
         switch (m.req.type) {
         case SD_MSG_DOSE_START: r.reason = sd_ctl_dose_start(&g_ctl, m.req.a, m.req.b, now); break;

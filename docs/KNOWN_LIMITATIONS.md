@@ -22,9 +22,9 @@ Each item was checked against the code during the final release audit on 2026-12
 8. **Delivered volume is limited to 1 s of flow per control cycle.** The cap guards against clock jumps. It can only be reached if READY lasted more than 1 s without a valid sample, and the stale rule ends READY before that.
 
 ## Security
-9. **Local QNX processes are not authenticated. Status: Reduced.**
+9. **Local QNX processes are authorised by user id only. Status: Mostly closed (11 Dec).**
    - The controller accepts safety pulses only from its own parent supervisor (`ConnectClientInfoExt`, FI-22). `/dev/flow0` is mode 0600.
-   - Messages to the controller (DOSE_START, OP_ACK) and to the supervisor (KILL, RESET_LATCH) are accepted from **any local process** that can open the name. The tests run as root, and nothing in the code limits callers to root. Dosing still has to pass validation and the state machine.
+   - Since 11 Dec (SR-19, FI-23), DOSE_START and OP_ACK to the controller, and KILL and RESET_LATCH to the supervisor, are only accepted from root, checked with `ConnectClientInfoExt`. Other users get NOT_AUTHORIZED; DOSE_STOP and status stay open. Remaining gap: any root process is trusted, and there is no per-message signature between local processes.
    - The fix would be uid/ability checks on each message; it is not implemented.
 10. **Gateway link: no session key after the handshake. Status: Reduced.**
     - Protocol 2 uses a mutual HMAC-SHA256 challenge-response. Both ends prove they know the token, and the token never crosses the wire (SEC-09, SEC-10, GW-06). A fake gateway that does not know the token is refused, and nothing it sends is shown (bridge test "impostor gateway").
@@ -38,4 +38,4 @@ Each item was checked against the code during the final release audit on 2026-12
 14. **Event ids restart at 1 when the controller restarts.** The log file keeps both runs in order. The dashboard and the analyst select by id, so a range can mix two controller runs.
 15. **Logging is decoupled but can lose events under pressure.** File writes happen in a low-priority logger thread, outside the control mutex. If the logger falls more than 512 events behind, the oldest events leave the ring before they are written. They are counted in `log_lost`, but no alarm is raised.
     - Rotation keeps `events.log.1` to `.3` at 1 MB each; anything older is dropped.
-16. **AI analyst is advisory and unreliable.** It runs only on a local Ollama model and has no path to commands. It was verified live that calling it changed no state, events or dose count. In tests its prose sometimes misstated the order of events. Never use it as evidence. In the pre-submission test it also said the system was "ready to accept new dose requests" while it was in AWAITING_ACK. Do not use its text as evidence.
+16. **AI analyst is advisory and unreliable.** It runs only on a local Ollama model and has no path to commands (SR-20, tested with a hostile model whose output contains command JSON: no command reaches the gateway). It was verified live that calling it changed no state, events or dose count. In tests its prose sometimes misstated the order of events. Never use it as evidence. In the pre-submission test it also said the system was "ready to accept new dose requests" while it was in AWAITING_ACK. Do not use its text as evidence.

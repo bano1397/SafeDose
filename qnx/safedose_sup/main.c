@@ -282,6 +282,15 @@ static void fill_status(sd_sup_status_t *st)
     st->last_action[sizeof st->last_action - 1] = '\0';
 }
 
+/* SR-19: only root may kill processes or reset the latch; status is open to everyone. */
+static int sender_is_root(int scoid)
+{
+    struct _client_info *ci = NULL;
+    int ok = ConnectClientInfoExt(scoid, &ci, 0) != -1 && ci && ci->cred.euid == 0;
+    if (ci) ClientInfoExtFree(&ci);
+    return ok;
+}
+
 static void handle_msg(int rcvid, const sd_req_t *req)
 {
     sd_reply_t r = { 0, SD_R_OK };
@@ -387,6 +396,12 @@ int main(int argc, char **argv)
             || m.req.type < SD_MSG_SUP_KILL_SENSOR || m.req.type > SD_MSG_SUP_KILL_CTL
             || m.req.type == SD_MSG_GET_EVENTS) {
             MsgError(rcvid, m.type > _IO_MAX ? EINVAL : ENOSYS);
+            continue;
+        }
+        if (m.req.type != SD_MSG_SUP_GET_STATUS && !sender_is_root(info.scoid)) {
+            sd_reply_t r = { (int32_t)SD_R_NOT_AUTHORIZED, SD_R_NOT_AUTHORIZED };
+            SD_LOGW("sup: refused request %d from non-root pid %d (SR-19)", m.req.type, (int)info.pid);
+            MsgReply(rcvid, EOK, &r, sizeof r);
             continue;
         }
         handle_msg(rcvid, &m.req);

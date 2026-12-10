@@ -72,6 +72,7 @@ static const struct { const char *name; const char *text; } reasons[SD_R__COUNT]
     [SD_R_BAD_REQUEST]        = {"BAD_REQUEST", "Malformed request"},
     [SD_R_LATCHED]            = {"LATCHED", "Sensor is latched unavailable; operator reset required"},
     [SD_R_ALREADY_INFUSING]   = {"ALREADY_INFUSING", "An infusion is running; stop it before starting a new one"},
+    [SD_R_NOT_AUTHORIZED]     = {"NOT_AUTHORIZED", "Request refused: the sending process is not authorised for this command"},
 };
 
 const char *sd_reason_name(sd_reason_t r)
