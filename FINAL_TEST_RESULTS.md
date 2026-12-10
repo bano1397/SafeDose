@@ -107,3 +107,18 @@ RESULT D-12 PASS audit trail holds the SR-16 event
 - A supervisor restart while the controller is still alive and not orphaned (orphans now exit, FI-20).
 - Event loss under logger starvation (`log_lost`) and log rotation at 1 MB. Both are implemented but not exercised.
 - Dashboard behaviour in browsers other than the Chromium-based app browser.
+
+## Clean run 5 (11 Dec 2026, after the review fixes)
+Fixes: dose accounting keeps the remainder of each step, so low-rate doses no longer run long (new unit test UT-STATE-23 fails on the old code and passes now); the controller watchdog reads the clock under the lock, so a race can no longer cause a false trip.
+Same script (`scripts/run_tests.sh clean_run_5`), then the live demo check. Raw output: `artifacts/test_reports/clean_run_5/`.
+
+| Suite | Environment | Run 5 |
+|---|---|---|
+| Host unit | REAL MAC HOST | 52/52 |
+| QNX unit (qcc) | REAL QNX RUNTIME (QEMU) | 52/52 |
+| Fault injection and recovery | REAL QNX RUNTIME (QEMU) | 24/24 |
+| Gateway protocol and security | Mac to QNX gateway | 17/17 |
+| Bridge | Mac | 21/21 |
+| Demo sequence D-01..D-12 | Mac to QNX, live | 12/12 |
+
+Note: a first attempt at the run 5 demo check passed only 3 of 12 steps because the QEMU guest's SSH server stopped answering, so the bridge could not authenticate. After restarting the guest, the check passed 12/12. The failed attempt is not kept as a result.

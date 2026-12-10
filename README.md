@@ -7,9 +7,14 @@ QNX Global Hackathon entry, category Robotics & Medical.
 
 > Engineering simulation only. **Not a medical device.** The sensor and the pump are simulated, and everything ran in QEMU, not on hardware.
 
+## Why QNX
+On QNX the sensor driver is an ordinary user process, not part of the kernel. When it crashes or freezes, the kernel, the safety controller and the supervisor keep running: the controller stops the pump, and the supervisor kills and restarts the driver. That isolation is what makes "restart, then earn trust back" possible as a design. SafeDose uses QNX's own building blocks for it: a resource manager for the sensor, message passing and pulses between processes, real-time priorities for a watchdog that outranks the control loop, and a priority-inheritance mutex.
+
+Infusion pumps are a real-world case where software faults matter: in the US the FDA has run an infusion pump improvement initiative because of recalls and adverse-event reports, many involving software. SafeDose is a simulation that explores one safety pattern for that problem; it makes no clinical claim.
+
 ## The idea
 When sensor software in a safety system crashes, restarting it is easy. Trusting it again is the hard part. SafeDose shows a QNX design where:
-- the sensor is a real QNX resource manager (`/dev/flow0`) that can crash, hang, freeze, lie or disagree with itself;
+- the sensor is a real QNX resource manager (`/dev/flow0`) that can be killed, hang, go stale, send out-of-range, spiking or corrupt data, raise a fault flag, or have its two channels disagree;
 - a controller validates every sample and stops the pump the moment data cannot be trusted;
 - a supervisor restarts failed processes, but only a bounded number of times, and never declares the system safe;
 - a restarted driver must pass 50 consecutive valid samples **and** an operator acknowledgement before dosing can resume;
@@ -18,7 +23,7 @@ When sensor software in a safety system crashes, restarting it is easy. Trusting
 ## What is in the box
 | Part | What it is |
 |---|---|
-| `qnx/flowsensor` | resource manager, simulated two-channel flow sensor, 8 fault modes |
+| `qnx/flowsensor` | resource manager, simulated two-channel flow sensor, 7 fault modes (stale, range, spike, corrupt, flag, disagree, hang) |
 | `qnx/safedose_ctl` | controller: 10 Hz control thread, watchdog thread, message server, PI mutex |
 | `qnx/safedose_sup` | supervisor: spawn, crash and hang detection, bounded restart, latch |
 | `qnx/safedose_gw` | TCP gateway (loopback only, reached through SSH) with mutual HMAC-SHA256 challenge-response and a command allow-list |
@@ -26,16 +31,30 @@ When sensor software in a safety system crashes, restarting it is easy. Trusting
 | `bridge/` | Node bridge on the Mac (standard library only) |
 | `dashboard/` | React dashboard: overview, live monitoring, controls, fault lab, recovery timeline, replay, audit log |
 
+## Screenshots
+Frames from the live demo recording (QNX 8.0 guest in QEMU, dashboard on the Mac).
+
+| | |
+|---|---|
+| ![Overview: awaiting operator ACK after validation](docs/img/01_overview_awaiting_ack.jpg) | ![Recovery timeline after the sensor driver was killed](docs/img/02_recovery_timeline_after_crash.jpg) |
+| Start-up: 50/50 samples validated, waiting for the operator (SR-11) | After a driver crash: READY → SAFE_HOLD (SR-8) → recovery → AWAITING_ACK, never READY by itself |
+| ![Safe hold on sensor disagreement](docs/img/03_safe_hold_sensor_disagreement.jpg) | ![Audit log filtered to SR-16](docs/img/04_audit_log_sr16.jpg) |
+| Channels disagree: safe hold, pump 0 (SR-16) | Audit log filtered by safety rule, exportable as CSV or JSON |
+
+![QNX processes on the guest](docs/img/05_qnx_processes.jpg)
+The four SafeDose processes on QNX 8.0, and a live read of the `/dev/flow0` resource manager.
+
 ## Tested on QNX (QEMU x86_64)
-Four clean runs from a fresh build gave identical results (`FINAL_TEST_RESULTS.md`, raw output in `artifacts/test_reports/clean_run_1` to `clean_run_4`):
+Five clean runs from a fresh build gave the same results (`FINAL_TEST_RESULTS.md`, raw output in `artifacts/test_reports/clean_run_1` to `clean_run_5`). Run 5 (11 Dec) adds unit test UT-STATE-23, so the unit suites have 52 tests from run 5 on:
 
 | Suite | Where | Result |
 |---|---|---|
-| Unit tests built with qcc | QNX 8.0 guest | 51/51 |
+| Unit tests built with qcc | QNX 8.0 guest | 52/52 (runs 1-4: 51/51) |
 | Fault injection and recovery | QNX 8.0 guest | 24/24 |
 | Gateway protocol and security | Mac client to QNX gateway | 17/17 |
 | Demo sequence through the whole stack | Mac to QNX, live | 12/12 |
-| Unit tests (same code, cc) / bridge tests | Mac | 51/51 / 21/21 |
+| Unit tests (same code, cc) | Mac | 52/52 (runs 1-4: 51/51) |
+| Bridge tests | Mac | 21/21 |
 
 ## Evidence of QNX use (for reviewers)
 | QNX feature | File and function | How to see it |
@@ -50,8 +69,22 @@ Four clean runs from a fresh build gave identical results (`FINAL_TEST_RESULTS.m
 | Design mistakes found by testing on QNX | `docs/QNX_IMPLEMENTATION.md` | the failing runs kept in `artifacts/test_reports/` |
 
 ## Quick start
-See `docs/BUILD_AND_RUN.md`. In short:
+### Without QNX (Mac or Linux, Node 18+ and a C compiler)
 ```bash
+cc -std=c99 -Wall -Wextra -Werror -o unit_tests tests/unit/test_main.c qnx/common/sd_crc16.c qnx/common/sd_names.c qnx/common/sd_state.c qnx/common/sd_validate.c qnx/common/sd_events.c qnx/common/sd_policy.c qnx/common/sd_sha256.c && ./unit_tests
+(cd bridge && node --test)
+(cd dashboard && npm ci && npm run build)
+```
+
+### With QNX
+Prerequisites, which are not part of this repository:
+- QNX SDP 8.0, installed under your own QNX licence;
+- a Docker container named `qnx-build` with the SDP at `/work/qnx800` and this repository at `/work/SafeDose` (used by `scripts/build.sh`);
+- a QNX 8.0 x86_64 QEMU image built with `mkqnximage`, with SSH forwarded to `127.0.0.1:2222` and a key that `scripts/qssh.sh` can use.
+
+The gateway creates a random token on the guest at start-up; the bridge reads it over SSH, so no secret is stored in the repository. Then (details in `docs/BUILD_AND_RUN.md`):
+```bash
+(cd dashboard && npm install)
 scripts/build.sh          # build all QNX programs in the qnx-build container
 scripts/run_tests.sh      # full regression on the QNX guest
 scripts/run_demo.sh       # start QNX stack, tunnel, bridge and dashboard

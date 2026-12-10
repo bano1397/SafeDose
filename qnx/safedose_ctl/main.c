@@ -193,7 +193,8 @@ static void *watchdog_thread(void *arg)
             return NULL;
         }
         pthread_mutex_lock(&g_mx);
-        if (g_cycle_done_ms && now - g_cycle_done_ms > WATCHDOG_MS) {
+        now = sd_now_ms();   /* read under the lock: the control thread may have just set g_cycle_done_ms */
+        if (g_cycle_done_ms && now > g_cycle_done_ms && now - g_cycle_done_ms > WATCHDOG_MS) {
             if (!tripped) {
                 g_watchdog_trips++;
                 SD_LOGE("ctl: watchdog: control cycle stalled (sensor call blocked)");

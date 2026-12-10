@@ -22,7 +22,7 @@ Every program below is built with `qcc -Vgcc_ntox86_64` from QNX SDP 8.0 and run
 | `io-sock` TCP sockets | gateway | Dashboard link; the safety processes never touch the network. |
 
 ## A design mistake found by testing (FI-12)
-The first version relied on `TimerTimeout` alone to bound the `devctl()` call to the sensor. Fault-injection test FI-12 (hung driver) failed: the controller stayed REPLY-blocked, stayed in READY and kept the pump running, and the supervisor's PING blocked as well.
+The first version relied on `TimerTimeout` alone to bound the `devctl()` call to the sensor. Fault-injection test FI-12 (hung driver) failed: the controller stayed REPLY-blocked, and the supervisor's PING blocked as well, so the frozen driver was never detected or restarted (`hangs=0->0` in `artifacts/test_reports/fi_qnx_run1_before_fixes.txt`).
 
 The reason, as the QNX documentation describes it: the resource-manager framework creates its channel with `_NTO_CHF_UNBLOCK`. When a client's timeout fires, the kernel sends the server an unblock pulse and the client stays REPLY-blocked until the server answers it. A hung driver never answers. Our design mistake was to expect a client-side timeout alone to bound a call into a driver that has stopped working.
 

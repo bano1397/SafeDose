@@ -39,3 +39,10 @@ H.264 High, yuv420p, 1920×1080, 30 fps, CRF 17, preset slow, keyframe every 2 s
 - The terminal scenes are real command output in a terminal-style page, not footage of the macOS Terminal app.
 - The headless browser draws the page the same way Chrome does, but it is not a recording of your visible desktop.
 - The Audit Log screen shows the analyst panel's controls (no summary is generated or shown).
+
+## Narrated version (8 Dec 2026)
+Output: `demo/recording/exports/SAFEDOSE_FINAL_VIDEO_WITH_VOICEOVER.mp4` (2:55.5, 1080p, 18.4 MB), built by `project/edit_voice.sh` from the same takes plus Shehar Bano's recordings S1–S10 (copies in `audio/raw/`).
+- Voice: noise reduction, loudness normalised to −16 LUFS, pauses over 0.55 s shortened, tempo 1.06 with pitch kept (to fit 3:00). No music, no AI voice.
+- Timeline changed to fit the narration: title card 19 s; final terminal frame held 6 s; 3 s of unchanged Overview (take time 55–58 s) and the still tail of the dashboard take after 118.5 s cut; evidence 9 s; end card 11.5 s. No state change is cut; footage speed unchanged.
+- QA: full decode OK, no black frames, −16.2 LUFS, peak −4.5 dB, no two clips overlap, the watchdog line lands on the live Safe hold (SR-8) frame at 2:04.
+- 11 Dec: the words "the pump kept running" were cut from clip 7 (the saved failing run shows the frozen driver was never detected, but not the pump running), and clip 7 starts 1.6 s later so "Now a higher-priority watchdog…" still lands on the live Safe hold. Re-exported in standard (TV) colour range. Still 2:55.5.

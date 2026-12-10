@@ -48,7 +48,7 @@ Speak calmly, about 140 words a minute. **Bold** words are the ones to stress.
 **Show:** **Clear fault**, wait for Awaiting ACK, then Acknowledge, Start dose, Fault Lab → **Hung driver**. The state shows SAFE_HOLD with pump 0. Then open the **Recovery Timeline** and let it show the whole story on one screen: READY → SAFE_HOLD → RECOVERY_PENDING → VALIDATION → AWAITING_ACK, and **not** READY. Overview → Supervisor shows "Hang detections" go up by one. This is the centrepiece: give it the most screen time.
 
 **Say:**
-> "The worst failure is silence: a driver that freezes and never answers. My first design trusted a timeout, and my own test caught it failing: the pump kept running. Now a **higher-priority watchdog thread** stops the pump, and the supervisor **kills and restarts** the frozen driver. I found that bug by testing, and I kept the failing run as evidence."
+> "The worst failure is silence: a driver that freezes and never answers. My first design trusted a timeout, and my own test caught it failing: the frozen driver was never detected. Now a **higher-priority watchdog thread** stops the pump, and the supervisor **kills and restarts** the frozen driver. I found that bug by testing, and I kept the failing run as evidence."
 
 ## 2:15–2:35 · Every decision is accountable
 **Show:** the Audit Log. Filter by rule **SR-16**. Briefly scroll the Recovery Timeline.

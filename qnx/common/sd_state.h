@@ -37,6 +37,7 @@ typedef struct {
     int32_t  vtbi_milli;         /* mL x1000 */
     int64_t  delivered_nl;       /* nanolitres delivered in the current infusion */
     uint64_t last_dose_ms;
+    int64_t  dose_rem;           /* remainder of rate*dt/3600 carried to the next cycle (no rounding loss) */
 
     /* statistics (counts of SafeDose's own decisions) */
     uint32_t samples_total;

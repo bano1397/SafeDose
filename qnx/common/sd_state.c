@@ -130,7 +130,9 @@ static void deliver(sd_ctl_t *c, uint64_t now)
         dt = 1000u;               /* never credit more than 1 s per cycle */
     c->last_dose_ms = now;
     /* rate_milli is uL/h. nL = uL/h * 1000 nL/uL * dt_ms / 3 600 000 ms/h = rate_milli * dt / 3600 */
-    c->delivered_nl += (int64_t)c->rate_milli * (int64_t)dt / 3600;
+    int64_t num = (int64_t)c->rate_milli * (int64_t)dt + c->dose_rem;   /* keep the remainder: no under-count */
+    c->delivered_nl += num / 3600;
+    c->dose_rem = num % 3600;
     if (c->delivered_nl / 1000 >= c->vtbi_milli) {
         c->infusing = 0;
         emit(c, SD_EV_DOSE_COMPLETE, c->state, c->state, SD_R_DOSE_COMPLETE, 0, c->vtbi_milli, now,
@@ -355,6 +357,7 @@ sd_reason_t sd_ctl_dose_start(sd_ctl_t *c, int32_t rate, int32_t vtbi, uint64_t 
     c->rate_milli = rate;
     c->vtbi_milli = vtbi;
     c->delivered_nl = 0;
+    c->dose_rem = 0;
     c->last_dose_ms = now;
     c->doses_accepted++;
     emit(c, SD_EV_DOSE_ACCEPTED, c->state, c->state, SD_R_DOSE_STARTED, 0, rate, now,

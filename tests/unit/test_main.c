@@ -247,6 +247,14 @@ TEST(s21, "every state x every sample result: READY only reachable from READY/WA
 /* Property test: random event sequences must never violate the safety invariants. */
 static uint32_t rng = 12345u;
 static uint32_t rnd(void) { rng = rng * 1103515245u + 12345u; return rng >> 8; }
+TEST(s23, "low-rate dose accounting: 0.1 mL at 0.1 mL/h completes after 1 h, not later (no rounding loss)") {
+    to_ready(); uint64_t t0 = T;
+    CHECK(sd_ctl_dose_start(&C, 100, 100, T) == SD_R_OK);
+    for (int i = 0; i < 60000 && C.infusing; i++) ok(1);
+    CHECK(!C.infusing);
+    CHECK(T - t0 >= 3599000u && T - t0 <= 3601000u);
+}
+
 TEST(s22, "200k random events: dose only accepted in READY with fresh data; pump>0 only in READY; READY entered only via ACK or WARNING-clear") {
     int violations = 0, accepted = 0;
     fresh_ctl();
@@ -356,7 +364,7 @@ int main(void)
     RUN(s09, "UT-STATE-09"); RUN(s10, "UT-STATE-10"); RUN(s11, "UT-STATE-11"); RUN(s12, "UT-STATE-12");
     RUN(s13, "UT-STATE-13"); RUN(s14, "UT-STATE-14"); RUN(s15, "UT-STATE-15"); RUN(s16, "UT-STATE-16");
     RUN(s17, "UT-STATE-17"); RUN(s18, "UT-STATE-18"); RUN(s19, "UT-STATE-19"); RUN(s20, "UT-STATE-20");
-    RUN(s21, "UT-STATE-21"); RUN(s22, "UT-STATE-22");
+    RUN(s21, "UT-STATE-21"); RUN(s22, "UT-STATE-22"); RUN(s23, "UT-STATE-23");
     RUN(p01, "UT-SUP-01"); RUN(p02, "UT-SUP-02"); RUN(p03, "UT-SUP-03"); RUN(p04, "UT-SUP-04");
     RUN(e01, "UT-EVT-01"); RUN(e02, "UT-EVT-02"); RUN(e03, "UT-EVT-03"); RUN(e04, "UT-EVT-04");
     RUN(h01, "UT-SHA-01"); RUN(h02, "UT-SHA-02");

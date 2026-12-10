@@ -14,5 +14,5 @@ RESULT SEC-08 PASS unknown fault name rejected
 RESULT GW-03 PASS status pushed with controller and supervisor fields
 RESULT SEC-07 PASS in READY, rate 900 mL/h rejected by the controller with RATE_LIMIT (SR-6)
 RESULT GW-05 PASS ACK then dose_start through gateway accepted
-RESULT FI-13 PASS gateway killed: controller state, pump and pid unchanged (SR-13): state=READY pump_rate_milli=0 pid=100384796 
+RESULT FI-13 PASS gateway killed: controller state, pump and pid unchanged (SR-13): state=READY pump_rate_milli=0 pid=4730904 
 SUMMARY total=17 pass=17 fail=0

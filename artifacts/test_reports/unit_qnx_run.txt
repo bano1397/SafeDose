@@ -40,6 +40,7 @@ RESULT UT-STATE-20 PASS shutdown from any state; later samples and commands have
 RESULT UT-STATE-21 PASS every state x every sample result: READY only reachable from READY/WARNING with OK
 INFO UT-STATE-22 accepted_doses=107
 RESULT UT-STATE-22 PASS 200k random events: dose only accepted in READY with fresh data; pump>0 only in READY; READY entered only via ACK or WARNING-clear
+RESULT UT-STATE-23 PASS low-rate dose accounting: 0.1 mL at 0.1 mL/h completes after 1 h, not later (no rounding loss)
 RESULT UT-SUP-01 PASS 3 restarts allowed with backoff 500/1000/2000 ms; 4th failure in window latches
 RESULT UT-SUP-02 PASS failures spread beyond the window do not latch
 RESULT UT-SUP-03 PASS latched policy refuses until operator reset, then allows again
@@ -50,5 +51,5 @@ RESULT UT-EVT-03 PASS JSON escaping of quotes, backslashes and control character
 RESULT UT-EVT-04 PASS event JSON is complete; truncation is reported
 RESULT UT-SHA-01 PASS SHA-256 FIPS 180-4 vectors ("abc", 448-bit message)
 RESULT UT-SHA-02 PASS HMAC-SHA256 RFC 4231 test case 2 and a 131-byte key (case 6)
-SUMMARY total=51 pass=51 fail=0
+SUMMARY total=52 pass=52 fail=0
 QNX qnxdemo 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
