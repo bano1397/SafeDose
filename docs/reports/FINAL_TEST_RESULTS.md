@@ -137,3 +137,17 @@ Same script (`scripts/run_tests.sh clean_run_6`), then the live demo check and s
 | Demo sequence D-01..D-12 | Mac to QNX, live | 12/12 |
 
 Shutdown afterwards: no SafeDose process on QNX, no listener on 8787, 5173 or 17100 (`shutdown.txt`). Dashboard `tsc --noEmit` and `vite build` clean.
+
+## Clean run 7 (11 Dec 2026, final)
+Changes: FI-23 now also checks that a non-root ACK is refused; QNX set-up scripts moved into `tools/` with `docs/QNX_SETUP.md`; SSH key path configurable (`QNX_SSH_KEY`).
+
+| Suite | Environment | Run 7 |
+|---|---|---|
+| Host unit | REAL MAC HOST | 52/52 |
+| QNX unit (qcc) | REAL QNX RUNTIME (QEMU) | 52/52 |
+| Fault injection and recovery (FI-01..FI-23) | REAL QNX RUNTIME (QEMU) | 25/25 |
+| Gateway protocol and security | Mac to QNX gateway | 17/17 |
+| Bridge | Mac | 22/22 |
+| Demo sequence D-01..D-12 | Mac to QNX, live | 12/12 on the second attempt |
+
+Demo check, first attempt: 11/12 (kept as `demo_check_attempt1.txt`). D-09 failed: the operator ACK was accepted, but the state was not READY within the 3-second check window. The controller's events show the sensor link dropping during recovery on the emulated guest, which puts it back into validation (the safe behaviour). The second attempt, with no change to code or tests, passed 12/12. Shutdown afterwards: no SafeDose process on QNX, no listener on 8787, 5173 or 17100.

@@ -22,5 +22,5 @@ RESULT FI-10b PASS operator latch reset: sensor restarted, validation runs again
 RESULT FI-21 PASS stale fault + controller crash: sensor-side pump target fell to 0
 RESULT FI-20 PASS supervisor killed: orphaned controller stopped the pump and exited, sensor exited; new supervisor recovered to validation
 RESULT FI-17 PASS driver rejects unknown fault name and over-long write
-RESULT FI-23 PASS non-root dose and kill-sensor refused (NOT_AUTHORIZED); root dose accepted; non-root stop allowed
+RESULT FI-23 PASS non-root dose, ACK and kill-sensor refused (NOT_AUTHORIZED); root dose accepted; non-root stop allowed
 SUMMARY total=25 pass=25 fail=0

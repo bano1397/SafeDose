@@ -37,3 +37,6 @@ About 370 words, about 2:40 spoken, over a 2:52 video. Most narration plays over
 
 ## Never say
 "certified", "clinically safe", "ready for hospitals", any timing or speed figures, or comparisons with Linux.
+
+
+Note (11 Dec): the video shows the 24/24 result of clean run 4, as recorded. One fault-injection test (FI-23) was added later; the latest run (clean run 6) passed 25/25.

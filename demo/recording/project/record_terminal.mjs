@@ -1,3 +1,4 @@
+import os from 'node:os';
 // Records a terminal scene. Each command is REALLY executed at recording time
 // (on QNX through scripts/qssh.sh, or on the Mac), and its real stdout is streamed
 // into a terminal-style page that is screencast at 1920x1080. Nothing is pre-written.
@@ -6,7 +7,9 @@ import { launch } from './cdp.mjs';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 const [rawDir, take, where, secs, ...cmds] = process.argv.slice(2);
-const ROOT = '/Users/sheharbano/Desktop/Shehar/QNX_Hackathon/SafeDose';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const title = where === 'qnx' ? 'root@qnxdemo — QNX 8.0 guest (QEMU x86_64), via ssh' : 'Mac host — SafeDose repository';
 const prompt = where === 'qnx' ? '# ' : '$ ';
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
@@ -17,10 +20,10 @@ body{margin:0;background:#0B2545;font-family:Menlo,Monaco,monospace;}
 .bar span{margin-left:18px}
 pre{margin:0;padding:26px 30px;color:#e6edf3;font-size:27px;line-height:1.42;white-space:pre-wrap;word-break:break-all}
 .p{color:#13A89E;font-weight:bold}.c{color:#ffffff;font-weight:bold}.cur{background:#13A89E;color:#13A89E}
-</style></head><body><div class="win"><div class="bar"><div class="dot" style="background:#ff5f56"></div><div class="dot" style="background:#ffbd2e"></div><div class="dot" style="background:#27c93f"></div><img src="file:///Users/sheharbano/Desktop/Shehar/QNX_Hackathon/SafeDose/dashboard/public/icon-64.png" style="height:30px;margin-left:16px"><span style="margin-left:10px">${title}</span></div><pre id="t"></pre></div></body></html>`;
-const page = `/private/tmp/claude-501/s/215058321602/scratchpad/term_${take}.html`;
+</style></head><body><div class="win"><div class="bar"><div class="dot" style="background:#ff5f56"></div><div class="dot" style="background:#ffbd2e"></div><div class="dot" style="background:#27c93f"></div><img src="file://${ROOT}/dashboard/public/icon-64.png" style="height:30px;margin-left:16px"><span style="margin-left:10px">${title}</span></div><pre id="t"></pre></div></body></html>`;
+const page = `${os.tmpdir()}/sd-term_${take}.html`;
 fs.writeFileSync(page, html);
-const b = await launch(`/private/tmp/claude-501/s/215058321602/scratchpad/chrome-${take}`, 9336);
+const b = await launch(`${os.tmpdir()}/sd-chrome-${take}`, 9336);
 await b.navigate('file://' + page);
 const esc = s => JSON.stringify(s.replace(/&/g, '&amp;').replace(/</g, '&lt;'));
 const add = (h) => b.evaluate(`(()=>{const t=document.getElementById('t'); const c=t.querySelector('.cur'); if(c) c.remove(); t.insertAdjacentHTML('beforeend', ${JSON.stringify(h)}); return 1})()`);

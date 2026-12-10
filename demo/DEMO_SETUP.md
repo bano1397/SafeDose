@@ -1,16 +1,16 @@
 # Demo setup (do this before pressing record)
 
-Every step below was run during the release audit on 2026-12-07. `scripts/demo_check.sh` passed 12/12 in both clean runs.
+Every step below was run during the release audit on 2026-12-07. `scripts/demo_check.sh` passed 12/12 in all six clean runs.
 
 ## 1. Start the QNX guest (terminal tab 1, keep it open)
 ```bash
-cd /Users/sheharbano/Desktop/Shehar/QNX_Hackathon && vm/run-qnx-x86_64.sh
+SafeDose/tools/run-qnx-x86_64.sh    # from the folder above the repository (docs/QNX_SETUP.md)
 ```
 Wait for the `login:` prompt. SSH is forwarded to 127.0.0.1:2222.
 
 ## 2. Build and deploy (terminal tab 2)
 ```bash
-cd /Users/sheharbano/Desktop/Shehar/QNX_Hackathon/SafeDose
+cd SafeDose
 ```
 ```bash
 scripts/build.sh && scripts/qnx_stack.sh stop && scripts/qscp.sh build/qnx/*

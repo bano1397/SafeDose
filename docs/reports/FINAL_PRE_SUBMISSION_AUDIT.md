@@ -1,3 +1,5 @@
+> Snapshot from 7 Dec 2026. Later changes and the latest results (clean run 6) are in `docs/reports/FINAL_TEST_RESULTS.md`.
+
 # SafeDose final pre-submission audit (7 Dec 2026)
 
 Project: SafeDose by Shehar Bano. QNX Global Hackathon 2026, category Robotics & Medical.

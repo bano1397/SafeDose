@@ -1,3 +1,5 @@
+> Snapshot from 7 Dec 2026. Later changes and the latest results (clean run 6) are in `docs/reports/FINAL_TEST_RESULTS.md`.
+
 # SafeDose final release audit (2026-12-07)
 
 Project: SafeDose by Shehar Bano, QNX Global Hackathon, Robotics & Medical.

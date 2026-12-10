@@ -1,6 +1,6 @@
 # Known limitations
 
-Each item was checked against the code during the final release audit on 2026-12-07. Status: **Open** (still present), **Reduced** (partly fixed), or **Fixed** (kept here for the record, with the test that proves it).
+Each item was checked against the code during the final release audit on 2026-12-07 (items 9 and 16 updated on 11 Dec). Status: **Open** (still present), **Reduced** (partly fixed), or **Fixed** (kept here for the record, with the test that proves it).
 
 ## Scope
 1. **Not a medical device.** No clinical validation, no IEC 62304 process, no ISO 14971 hazard analysis, no certification. The thresholds are simulation parameters, not clinical values. Passing these tests says nothing about medical-device safety.
@@ -24,8 +24,8 @@ Each item was checked against the code during the final release audit on 2026-12
 ## Security
 9. **Local QNX processes are authorised by user id only. Status: Mostly closed (11 Dec).**
    - The controller accepts safety pulses only from its own parent supervisor (`ConnectClientInfoExt`, FI-22). `/dev/flow0` is mode 0600.
-   - Since 11 Dec (SR-19, FI-23), DOSE_START and OP_ACK to the controller, and KILL and RESET_LATCH to the supervisor, are only accepted from root, checked with `ConnectClientInfoExt`. Other users get NOT_AUTHORIZED; DOSE_STOP and status stay open. Remaining gap: any root process is trusted, and there is no per-message signature between local processes.
-   - The fix would be uid/ability checks on each message; it is not implemented.
+   - Since 11 Dec (SR-19, FI-23), DOSE_START and OP_ACK to the controller, and KILL and RESET_LATCH to the supervisor, are only accepted from root, checked with `ConnectClientInfoExt`. Other users get NOT_AUTHORIZED; DOSE_STOP and status stay open. Remaining gap: any root process is trusted, and there is no per-message signature between local processes. Remote commands arrive through the gateway, which runs as root, so for them the trust boundary is the gateway's HMAC handshake, not SR-19.
+   - A further step would be per-message signatures, or QNX security policies that give each process only the abilities it needs; not implemented.
 10. **Gateway link: no session key after the handshake. Status: Reduced.**
     - Protocol 2 uses a mutual HMAC-SHA256 challenge-response. Both ends prove they know the token, and the token never crosses the wire (SEC-09, SEC-10, GW-06). A fake gateway that does not know the token is refused, and nothing it sends is shown (bridge test "impostor gateway").
     - After the handshake, lines carry no per-message MAC. An active attacker on the path can relay the handshake and then inject commands. Confidentiality and integrity therefore rely on the SSH tunnel. The gateway now listens on 127.0.0.1 inside the guest, so the tunnel is the only way in.

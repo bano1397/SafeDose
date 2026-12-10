@@ -21,7 +21,9 @@ QNX target: `QNX qnxdemo 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64`
 Clean run 5 (11 Dec, after the review fixes): unit 52/52 on the Mac and on QNX (new UT-STATE-23), fault injection 24/24, gateway 17/17, bridge 21/21, demo 12/12. See `docs/reports/FINAL_TEST_RESULTS.md`.
 Clean run 6 (11 Dec, after SR-19 and SR-20): unit 52/52 on the Mac and on QNX, fault injection 25/25 (new FI-23), gateway 17/17, bridge 22/22 (new analyst isolation test), demo 12/12.
 
-Raw output: `artifacts/test_reports/clean_run_1/` and `clean_run_2/` (`run.log`, each suite's report, `demo_check.txt`, `shutdown.txt`).
+Clean runs 3 and 4 (7 Dec): same results as runs 1 and 2.
+
+Raw output: `artifacts/test_reports/clean_run_1/` to `clean_run_6/` (`run.log`, each suite's report, `demo_check.txt`, `shutdown.txt`).
 No timing figures are recorded or claimed (QNX licence).
 
 ## Suites

@@ -1,0 +1,18 @@
+RESULT GW-01 PASS token file exists, 64 hex chars, read only via SSH as root
+RESULT GW-02 PASS token file mode 0600
+RESULT SEC-01 PASS command before auth: connection closed, nothing returned
+RESULT SEC-02 PASS MAC made with a wrong token: connection closed
+RESULT SEC-09 PASS raw token sent as auth (old protocol): rejected
+RESULT SEC-10 PASS replay of a valid auth line from an earlier connection: rejected (fresh nonce per connection)
+RESULT SEC-03 PASS no auth within 5 s: connection closed
+RESULT SEC-04 PASS over-long line (>512 bytes): connection closed
+RESULT SEC-05 PASS unknown command (set_pump) rejected and connection closed
+RESULT GW-06 PASS gateway proves it knows the token (HMAC of client nonce); token never sent
+RESULT GW-04 PASS event history (incl. STARTUP, SR-12) sent after auth
+RESULT SEC-06 PASS negative rate rejected at the gateway
+RESULT SEC-08 PASS unknown fault name rejected
+RESULT GW-03 PASS status pushed with controller and supervisor fields
+RESULT SEC-07 PASS in READY, rate 900 mL/h rejected by the controller with RATE_LIMIT (SR-6)
+RESULT GW-05 PASS ACK then dose_start through gateway accepted
+RESULT FI-13 PASS gateway killed: controller state, pump and pid unchanged (SR-13): state=READY pump_rate_milli=0 pid=54587420 
+SUMMARY total=17 pass=17 fail=0

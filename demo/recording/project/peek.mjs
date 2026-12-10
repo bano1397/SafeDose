@@ -1,8 +1,9 @@
+import os from 'node:os';
 // Takes still screenshots of each dashboard view at 1920x1080 to check layout and readability.
 import { launch } from './cdp.mjs';
 import fs from 'node:fs';
 const OUT = process.argv[2]; const zoom = process.argv[3] || '1';
-const b = await launch('/private/tmp/claude-501/s/215058321602/scratchpad/chrome-peek', 9334);
+const b = await launch(`${os.tmpdir()}/sd-chrome-peek`, 9334);
 await b.navigate('http://127.0.0.1:5173/');
 await b.evaluate(`document.body.style.zoom='${zoom}'; 1`);
 for (const v of ['Overview', 'Safety Controls', 'Fault Injection Lab', 'Recovery Timeline', 'Audit Log']) {

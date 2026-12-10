@@ -95,3 +95,6 @@ Terminal only at 0:15–0:30 and 2:35–2:45; everything else is the dashboard. 
 - The AI analyst (its summaries can be wrong).
 - Music you don't own, or other companies' logos.
 - "Certified", "clinically safe" or "ready for hospitals".
+
+
+Note (11 Dec): the video shows the 24/24 result of clean run 4, as recorded. One fault-injection test (FI-23) was added later; the latest run (clean run 6) passed 25/25.

@@ -12,7 +12,7 @@
 | Devpost submission | NOT DONE: you submit and tick the boxes |
 
 ## B. Features
-- Sensor resource manager at `/dev/flow0` with 8 fault modes (stale, range, spike, corrupt, occlusion flag, channel disagreement, hang, none). You can use it from the shell with `cat` and `echo`.
+- Sensor resource manager at `/dev/flow0` with 7 fault modes (stale, range, spike, corrupt, occlusion flag, channel disagreement, hang) plus none. You can use it from the shell with `cat` and `echo`.
 - The controller validates every sample against SR-1 to SR-5 and SR-16. The pump runs only in READY.
 - Recovery after any failure follows a fixed path: SAFE_HOLD, 50 valid samples, operator ACK, then READY. Restart alone never restores READY.
 - The watchdog thread (SR-17) stops the pump if a driver hangs.
@@ -34,7 +34,7 @@ See `docs/QNX_IMPLEMENTATION.md`. The evidence:
 ## E. Test table
 | Suite | Result |
 |---|---|
-| Host unit | 51/51 |
+| Host unit (as of 7 Dec; latest clean run 6: 52/52, fault injection 25/25, bridge 22/22, see FINAL_TEST_RESULTS.md) | 51/51 |
 | QNX unit (qcc) | 51/51 |
 | QNX fault injection | 24/24 |
 | Gateway/security | 17/17 |
@@ -53,7 +53,7 @@ Details are in `docs/TESTING.md`.
 
 ## G. Exact run commands
 ```bash
-cd /Users/sheharbano/Desktop/Shehar/QNX_Hackathon/SafeDose
+cd SafeDose
 ```
 ```bash
 scripts/build.sh

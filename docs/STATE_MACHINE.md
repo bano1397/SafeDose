@@ -42,5 +42,5 @@ There is no edge from SAFE_HOLD, RECOVERY_PENDING or RECOVERY_VALIDATION to READ
 `set_state()` emits one `STATE_CHANGE` event with the from-state, to-state, reason code and SR rule number. The controller appends it to `/data/safedose/events.log` as one JSON line (SR-14, SR-15).
 
 ## Verified by
-- Unit tests UT-STATE-01..22 (host and QNX). UT-STATE-22 is a random property test of 200,000 inputs that checks the pump is never on outside READY and READY is never entered without an ACK.
+- Unit tests UT-STATE-01..23 (host and QNX; UT-STATE-23 checks low-rate dose accounting). UT-STATE-22 is a random property test of 200,000 inputs that checks the pump is never on outside READY and READY is never entered without an ACK.
 - Fault-injection tests FI-01..FI-17 on QNX (see `TESTING.md`).

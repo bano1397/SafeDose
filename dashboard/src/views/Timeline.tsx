@@ -27,10 +27,10 @@ export function Timeline({ events, status }: { events: SdEvent[]; status: Status
                 </rect>
               </g>
             ))}
-            {marks.map((m) => (
+            {marks.map((m, i) => (
               <g key={m.id}>
                 <line x1={x(m.t_ms)} x2={x(m.t_ms)} y1={14} y2={62} className={m.type === 'SENSOR_UNAVAILABLE' ? 'mark bad' : 'mark'} />
-                <text x={x(m.t_ms)} y={76} textAnchor="middle" className="axis">{m.type === 'SENSOR_DOWN' ? 'down' : m.type === 'SENSOR_UP' ? 'up' : m.type === 'SENSOR_UNAVAILABLE' ? 'LATCH' : 'reset'}</text>
+                <text x={x(m.t_ms)} y={i > 0 && x(m.t_ms) - x(marks[i - 1].t_ms) < 40 && i % 2 === 1 ? 88 : 76} textAnchor="middle" className="axis">{m.type === 'SENSOR_DOWN' ? 'down' : m.type === 'SENSOR_UP' ? 'up' : m.type === 'SENSOR_UNAVAILABLE' ? 'LATCH' : 'reset'}</text>
               </g>
             ))}
             {[0, 0.25, 0.5, 0.75, 1].map((f) => (

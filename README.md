@@ -7,6 +7,11 @@ QNX Global Hackathon entry, category Robotics & Medical.
 
 > Engineering simulation only. **Not a medical device.** The sensor and the pump are simulated, and everything ran in QEMU, not on hardware.
 
+## For judges: 2-minute path
+- **Watch** (video): 1:11 the sensor driver is killed and the system stops at "awaiting operator", never READY by itself; 1:42 the two sensor channels disagree; 2:03 the driver freezes and the watchdog stops the pump.
+- **Open**: `qnx/safedose_ctl/main.c` (control, watchdog and server threads, credential check), `qnx/flowsensor/main.c` (the `/dev/flow0` resource manager), `qnx/common/sd_state.c` (the state machine).
+- **Proof it ran on QNX**: `artifacts/test_reports/clean_run_7/unit_qnx_run.txt` ends with `uname -a` from the QNX 8.0 guest; `fi_qnx_run.txt` in the same folder shows the 25 fault-injection results.
+
 ## Why QNX
 On QNX the sensor driver is an ordinary user process, not part of the kernel. When it crashes or freezes, the kernel, the safety controller and the supervisor keep running: the controller stops the pump, and the supervisor kills and restarts the driver. That isolation is what makes "restart, then earn trust back" possible as a design. SafeDose uses QNX's own building blocks for it: a resource manager for the sensor, message passing and pulses between processes, real-time priorities for a watchdog that outranks the control loop, and a priority-inheritance mutex.
 
@@ -48,7 +53,7 @@ Frames from the live demo recording (QNX 8.0 guest in QEMU, dashboard on the Mac
 The four SafeDose processes on QNX 8.0, and a live read of the `/dev/flow0` resource manager.
 
 ## Tested on QNX (QEMU x86_64)
-Six clean runs from a fresh build passed every suite (`docs/reports/FINAL_TEST_RESULTS.md`, raw output in `artifacts/test_reports/clean_run_1` to `clean_run_6`). Tests were added along the way, so the latest run (run 6, 11 Dec) has more tests than runs 1-4:
+Seven clean runs from a fresh build passed every suite (`docs/reports/FINAL_TEST_RESULTS.md`, raw output in `artifacts/test_reports/clean_run_1` to `clean_run_7`). Tests were added along the way, so the latest run (run 7, 11 Dec) has more tests than runs 1-4. In run 7 the live demo check needed a second attempt; the first attempt is kept and explained in the results file:
 
 | Suite | Where | Result |
 |---|---|---|
@@ -64,10 +69,10 @@ Six clean runs from a fresh build passed every suite (`docs/reports/FINAL_TEST_R
 |---|---|---|
 | Resource manager `/dev/flow0` | `qnx/flowsensor/main.c`: `main` (`resmgr_attach`), `io_read`, `io_write`, `io_devctl` | `cat /dev/flow0`, `echo "fault stale" > /dev/flow0` on the guest |
 | devctl sample transfer with a kernel timeout | `qnx/safedose_ctl/main.c`: `devctl_tmo`, `control_thread` | FI-01..FI-16 |
-| Message passing and pulses | `safedose_ctl/main.c`: `server_thread`, `handle_pulse`; `safedose_sup/main.c`: `ctl_pulse`, `handle_msg` | `sd_cli status`, FI-05, FI-22 |
-| Timer pulses, `SCHED_FIFO`, priority-inheritance mutex | `safedose_ctl/main.c`: `control_thread`, `watchdog_thread`, `main` | FI-12 (watchdog) |
+| Message passing and pulses | `qnx/safedose_ctl/main.c`: `server_thread`, `handle_pulse`; `qnx/safedose_sup/main.c`: `ctl_pulse`, `handle_msg` | `sd_cli status`, FI-05, FI-22 |
+| Timer pulses, `SCHED_FIFO`, priority-inheritance mutex | `qnx/safedose_ctl/main.c`: `control_thread`, `watchdog_thread`, `main` | FI-12 (watchdog) |
 | `posix_spawn`, `waitpid`, hang detection | `qnx/safedose_sup/main.c`: `spawn_child`, `reap`, `ping_thread`, `check_hang` | FI-05, FI-06, FI-10, FI-12 |
-| Client identity (`ConnectClientInfoExt`) | `safedose_ctl/main.c`: `handle_pulse`, `sender_is_root`; `safedose_sup/main.c`: `sender_is_root` | FI-22 (pulses only from the supervisor), FI-23 (only root may dose, ACK or kill) |
+| Client identity (`ConnectClientInfoExt`) | `qnx/safedose_ctl/main.c`: `handle_pulse`, `sender_is_root`; `qnx/safedose_sup/main.c`: `sender_is_root` | FI-22 (pulses only from the supervisor), FI-23 (only root may dose, ACK or kill) |
 | slog2 | `qnx/common/sd_log.c` | `slog2info -b safedose_ctl` |
 | Design mistakes found by testing on QNX | `docs/QNX_IMPLEMENTATION.md` | the failing runs kept in `artifacts/test_reports/` |
 
@@ -81,7 +86,7 @@ cc -std=c99 -Wall -Wextra -Werror -o unit_tests tests/unit/test_main.c qnx/commo
 
 ### With QNX
 Prerequisites, which are not part of this repository:
-- QNX SDP 8.0, installed under your own QNX licence;
+- QNX SDP 8.0, installed under your own QNX licence (step-by-step set-up, with scripts in `tools/`: `docs/QNX_SETUP.md`);
 - a Docker container named `qnx-build` with the SDP at `/work/qnx800` and this repository at `/work/SafeDose` (used by `scripts/build.sh`);
 - a QNX 8.0 x86_64 QEMU image built with `mkqnximage`, with SSH forwarded to `127.0.0.1:2222` and a key that `scripts/qssh.sh` can use.
 

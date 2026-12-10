@@ -1,9 +1,9 @@
 # Build and run
 
 ## Requirements (all free)
-- QNX SDP 8.0 under the free non-commercial licence, installed in a Docker container named `qnx-build` (Ubuntu 22.04 amd64) with this repository's parent folder mounted at `/work`. Set-up scripts: `../tools/qnx-docker/`.
-- The QNX 8.0 x86_64 QEMU image built with the SDP's `mkqnximage`, started with `../vm/run-qnx-x86_64.sh` (SSH forwarded to 127.0.0.1:2222, key in `../.ssh-qnx/`).
-- Node 24, npm, Python 3. Optional: Ollama with any local model, for the advisory analyst.
+- QNX SDP 8.0 under the free non-commercial licence, installed in a Docker container named `qnx-build` (Ubuntu 22.04 amd64) with this repository's parent folder mounted at `/work`. Set-up scripts: `tools/qnx-docker/`; full steps in `docs/QNX_SETUP.md`.
+- The QNX 8.0 x86_64 QEMU image built with the SDP's `mkqnximage`, started with `tools/run-qnx-x86_64.sh` (SSH forwarded to 127.0.0.1:2222, key in `../.ssh-qnx/` or set `QNX_SSH_KEY`).
+- Node 18 or newer (tested with Node 24), npm, Python 3. Optional: Ollama with any local model, for the advisory analyst.
 
 ## Build
 ```bash

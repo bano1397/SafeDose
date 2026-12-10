@@ -1,3 +1,4 @@
+import os from 'node:os';
 // Records scenes 3-8 as ONE continuous take of the live dashboard (real QNX-backed stack).
 // Actions are real clicks on the dashboard's own buttons, paced to the script clock.
 // A teal outline is drawn around the element being discussed (visual highlight only).
@@ -6,7 +7,7 @@ import { launch } from './cdp.mjs';
 import fs from 'node:fs';
 const [rawDir, take] = process.argv.slice(2);
 const dir = `${rawDir}/${take}`; const log = [];
-const b = await launch(`/private/tmp/claude-501/s/215058321602/scratchpad/chrome-${take}`, 9335);
+const b = await launch(`${os.tmpdir()}/sd-chrome-${take}`, 9335);
 await b.navigate('http://127.0.0.1:5173/');
 await b.evaluate(`
   document.body.style.zoom='1.25';

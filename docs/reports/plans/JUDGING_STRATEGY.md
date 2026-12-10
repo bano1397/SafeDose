@@ -1,3 +1,5 @@
+> Planning document written before implementation (7 Dec 2026). Some paths and names changed during the build; the README and `docs/` describe the final system.
+
 # Judging strategy
 
 > Planning document written before implementation. Some names and paths changed during the build; the docs in `docs/` describe the final code.

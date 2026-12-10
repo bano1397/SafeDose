@@ -199,10 +199,11 @@ R1=$(on -u user2 $CLI dose 50 5 | grep reason=); S1=$(field state); P1=$(field p
 R2=$(on -u user2 $CLI kill-sensor | grep reason=); A2=$(supf sensor_alive)
 R3=$($CLI dose 50 5 | grep reason=)
 R4=$(on -u user2 $CLI stop | grep reason=); P4=$(field pump_rate_milli)
+R5=$(on -u user2 $CLI ack | grep reason=)
 if [ "$R1" = "reason=NOT_AUTHORIZED" ] && [ "$S1" = READY ] && [ "$P1" = 0 ] && [ "$R2" = "reason=NOT_AUTHORIZED" ] && [ "$A2" = 1 ] \
-   && [ "$R3" = "reason=OK" ] && [ "$R4" = "reason=OK" ] && [ "$P4" = 0 ]; then
-  result FI-23 PASS "non-root dose and kill-sensor refused (NOT_AUTHORIZED); root dose accepted; non-root stop allowed"
-else result FI-23 FAIL "dose=$R1 state=$S1 pump=$P1 kill=$R2 alive=$A2 rootdose=$R3 stop=$R4 pump=$P4"; fi
+   && [ "$R3" = "reason=OK" ] && [ "$R4" = "reason=OK" ] && [ "$P4" = 0 ] && [ "$R5" = "reason=NOT_AUTHORIZED" ]; then
+  result FI-23 PASS "non-root dose, ACK and kill-sensor refused (NOT_AUTHORIZED); root dose accepted; non-root stop allowed"
+else result FI-23 FAIL "dose=$R1 state=$S1 pump=$P1 kill=$R2 alive=$A2 rootdose=$R3 stop=$R4 pump=$P4 ack=$R5"; fi
 
 if [ -x ./safedose_gw ] && [ -f fi_gw.sh ]; then . ./fi_gw.sh; fi
 
